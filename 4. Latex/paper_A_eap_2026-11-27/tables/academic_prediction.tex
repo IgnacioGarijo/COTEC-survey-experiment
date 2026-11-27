@@ -1,0 +1,10 @@
+\begin{tabular}{p{5.4cm}rrr}
+\toprule
+General-history comparator & Brier & + pattern & Reduction \\
+\midrule
+Flexible harshness by academic category & 0.10690 & 0.10155 & \shortstack{0.00536\\{\scriptsize (0.00073)}} \\
+History count by academic category & 0.10717 & 0.10229 & \shortstack{0.00488\\{\scriptsize (0.00074)}} \\
+Teachers & \multicolumn{3}{c}{2,520} \\
+\bottomrule
+\end{tabular}
+\tabnote{Five external teacher folds, four history and four reserved cards, with the same primary partition as Table~\ref{tab:prediction}. Both predictors in each pair include the same profile-frequency offset, assignment/set/stage controls, history composition and reference-risk moments. The pattern adds history covariances for failures and low competences and their corresponding target-attribute interactions. Lower Brier indicates better probability predictions. SE for the paired reductions use 399 full-pipeline teacher-bootstrap fits, conditional on the folds and partition.}

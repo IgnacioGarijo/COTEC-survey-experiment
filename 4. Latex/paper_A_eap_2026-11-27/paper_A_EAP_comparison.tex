@@ -1,0 +1,1172 @@
+\documentclass[11pt,a4paper]{article}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL C:\Users\ignac\OneDrive\Documentos\GitHub\COTEC-survey-experiment\tmp\paper_A_eap_revision\old.tex   Fri Nov 27 20:33:34 2026
+%DIF ADD C:\Users\ignac\OneDrive\Documentos\GitHub\COTEC-survey-experiment\tmp\paper_A_eap_revision\new.tex   Fri Nov 27 20:33:34 2026
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,graphicx,xcolor,geometry,setspace,float,longtable}
+\usepackage{tikz}
+\usepackage[section]{placeins}
+\usepackage{etoolbox}
+\pretocmd{\subsection}{\FloatBarrier}{}{}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=25mm}
+\setstretch{1.12}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\definecolor{reused}{HTML}{000000}
+\definecolor{revised}{HTML}{000000}
+\definecolor{added}{HTML}{000000}
+\newcommand{\old}[1]{{\color{reused}#1}}
+\newcommand{\rev}[1]{{\color{revised}#1}}
+\newcommand{\new}[1]{{\color{added}#1}}
+\newenvironment{addition}{\begingroup\color{added}}{\endgroup}
+\newcommand{\pp}{percentage points}
+\newcommand{\figroot}{../../3. Output/paper_A/figures/}
+\newenvironment{revision}{\begingroup\color{revised}}{\endgroup}
+\newcommand{\authors}{\old{Ignacio Garijo-Campos} \and \old{Antonio Alfonso} \and \old{Pablo Bra\~nas-Garza} \and \old{Diego Jorrat} \and \old{Angel Sanchez}}
+\newcommand{\plot}[4]{\begin{figure}[!htbp]\centering\begingroup\color{#1}\setlength{\fboxsep}{2pt}\fbox{\includegraphics[width=.94\linewidth]{\figroot#2.png}}\caption{\textcolor{#1}{#3}}\label{#4}\endgroup\end{figure}}
+\newcommand{\tabnote}[1]{\par\smallskip{\footnotesize\noindent\textit{Notes:} #1\par}}
+\newcommand{\inputtab}[4]{\begin{table}[!htbp]\centering\begingroup\color{#1}\caption{\textcolor{#1}{#3}}\label{#4}\small\input{tables/#2.tex}\endgroup\end{table}}
+\date{}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\makeatletter\newcommand{\sectionfloatbarrier}{\ifx\@deferlist\@empty\else\clearpage\fi}\makeatother
+
+
+\title{\DIFdelbegin \DIFdel{“Why Me?”: Understanding Teachers’ Grade-Retention Decisions through }\DIFdelend \DIFeditbegin \DIFadd{Student Information and Teacher Judgment in Grade Retention: Evidence from }\DIFaddend a Vignette Experiment}
+\author{\authors}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}[1][]{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}[1][]{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+\lstset{extendedchars=\true,inputencoding=utf8}
+
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+
+% Four-state review markup, local to this separate comparison.
+\sloppy
+\definecolor{reviewred}{HTML}{B3261E}
+\definecolor{revieworange}{HTML}{B85B00}
+\definecolor{reviewgreen}{HTML}{18733C}
+\newcommand{\reviewaddcolor}{reviewgreen}
+\renewcommand{\DIFaddbegin}{\def\reviewaddcolor{reviewgreen}}
+\newcommand{\DIFeditbegin}{\def\reviewaddcolor{revieworange}}
+\renewcommand{\DIFaddend}{\def\reviewaddcolor{reviewgreen}}
+\renewcommand{\DIFadd}[1]{{\color{\reviewaddcolor}#1}}
+\renewcommand{\DIFdel}[1]{{\color{reviewred}\sout{#1}}}
+\renewcommand{\DIFaddFL}[1]{{\color{\reviewaddcolor}#1}}
+\renewcommand{\DIFdelFL}[1]{{\color{reviewred}\sout{#1}}}
+\pdfstringdefDisableCommands{\def\DIFadd#1{#1}\def\DIFdel#1{}\def\DIFaddFL#1{#1}\def\DIFdelFL#1{}\def\DIFeditbegin{}\def\DIFaddbegin{}\def\DIFaddend{}\def\DIFdelbegin{}\def\DIFdelend{}}
+
+\begin{document}
+
+\pagenumbering{roman}\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries Revisi\'on para Economic Analysis and Policy\par}
+\medskip
+{\large Resumen de cambios respecto al manuscrito actual\par}
+\smallskip
+27 de noviembre de 2026
+\end{center}
+\medskip
+\noindent Esta copia compara la propuesta revisada con el manuscrito de trabajo al comenzar esta tarea, incluidas las ediciones recientes del autor. El manuscrito original se conserva intacto. La revisi\'on utiliza exclusivamente resultados ya calculados.
+
+\begin{enumerate}
+\item \textbf{Contribuci\'on y estilo.} T\'itulo m\'as informativo y resumen centrado en recomendaciones, conflicto entre suspensos y competencias y diferencias docentes. Se preserva el primer p\'arrafo de la introducci\'on y se reduce la repetici\'on del recorrido anal\'itico.
+\item \textbf{Contexto y dise\~no.} Se a\~nade el papel de la recomendaci\'on individual en la decisi\'on colegiada de promoci\'on, se aclaran los contextos informativos agrupados y se explica en M\'etodos la reconstrucci\'on de 618 campos compartidos con ejemplos.
+\item \textbf{Resultados.} Se mantienen los tres bloques y los seis atributos. Cada bloque desarrolla qu\'e aprendemos. La comparaci\'on acad\'emica sobre soporte com\'un pasa al cuerpo y su versi\'on de composici\'on observada al anexo. Los terciles conservan una interpretaci\'on descriptiva.
+\item \textbf{S\'intesis y comprobaciones.} Se conserva la figura de descomposici\'on como s\'intesis secundaria y se traslada su derivaci\'on al anexo C. Se incorporan brevemente las comparaciones complementarias ya realizadas sobre etapa y patr\'on acad\'emico del historial; el detalle queda en los anexos. Las sensibilidades de atributos ya calculadas se re\'unen en una tabla.
+\item \textbf{Discusi\'on y conclusiones.} Se desarrolla la interpretaci\'on de se\~nales acad\'emicas contradictorias, el papel de conducta y asistencia y la limitada capacidad de las caracter\'isticas observadas. Se preserva el contraste con las brechas poblacionales como interpretaci\'on posible y se concreta la relevancia para criterios de promoci\'on.
+\end{enumerate}
+\medskip
+\noindent\textbf{C\'odigo de lectura:}\quad
+\textcolor{black}{negro: conservado};\quad
+\textcolor{reviewred}{\sout{rojo tachado: eliminado}};\quad
+\textcolor{revieworange}{naranja: sustituido o editado};\quad
+\textcolor{reviewgreen}{verde: a\~nadido}.
+
+\smallskip
+\noindent\small Las tablas, figuras y ecuaciones retiradas o trasladadas se conservan en rojo cuando el tachado dificulta su lectura; sus r\'otulos indican la numeraci\'on original. Solo las versiones vigentes reciben numeraci\'on activa. Los elementos trasladados sin cambios pueden aparecer en negro en su nueva ubicaci\'on. La numeraci\'on de esta copia incorpora dos tablas complementarias de resultados existentes.
+\clearpage\pagenumbering{arabic}
+
+\maketitle
+
+\begin{abstract}
+Grade-repetition recommendations translate several kinds of evidence into \DIFdelbegin \DIFdel{a binary }\DIFdelend \DIFeditbegin \DIFadd{an }\DIFaddend educational judgment. On the one hand, this decision depends on students' characteristics and educational performance. On the other hand, teachers differ in their level of severity \DIFdelbegin \DIFdel{, their opinion on which requirements students should meet for progression, and their cost-benefit assessment of repetition for students' future}\DIFdelend \DIFeditbegin \DIFadd{and in the importance they give to each circumstance}\DIFaddend . We examine this distinction using 20,160 reconstructed recommendations from 2,520 teachers in a regional vignette experiment in Spain. Within-teacher comparisons show that failed subjects and low basic competences dominate recommendations, with additional contributions from attendance and discipline. Complex social background reduces recommendations of repetition slightly, while the average gender coefficient is small and statistically indistinguishable from zero. \DIFdelbegin \DIFdel{Disagreement is greatest when }\DIFdelend \DIFeditbegin \DIFadd{With identical weights for the other attributes, the repetition-recommendation rate is 51.7 percent with }\DIFaddend several failed subjects \DIFdelbegin \DIFdel{coexist with adequate competences}\DIFdelend \DIFeditbegin \DIFadd{and adequate competences, compared with 23.8 percent for the opposite academic situation. Disagreement is greatest in the former category}\DIFaddend : two teachers evaluating the same \DIFdelbegin \DIFdel{recorded }\DIFdelend profile disagree in 49.1 percent of pairs. We summarize teachers' relative recommendations through a profile-adjusted measure of harshness. Professional characteristics and reported beliefs \DIFdelbegin \DIFdel{nevertheless explain little }\DIFdelend \DIFeditbegin \DIFadd{explain less than five percent }\DIFaddend of its variation\DIFdelbegin \DIFdel{. A multilevel decomposition assigns 47.92 percent of model-implied decision variation to student attributes and their pairwise interactions, 12.78 percent to observed harshness and 18.80 percent to differences in teachers' attribute sensitivities.
+Individual professional characteristics and beliefs together account for less than one percent.
+}\DIFdelend \DIFeditbegin \DIFadd{, while knowing four decisions helps anticipate the other four. The findings distinguish a common response to academic difficulties from differences in how teachers resolve conflicting information when recommending repetition.
+}\DIFaddend \end{abstract}
+\noindent\textbf{Keywords:} grade repetition; teacher judgment; vignette experiment; harshness; disagreement; \DIFdelbegin \DIFdel{variance decomposition}\DIFdelend \DIFeditbegin \DIFadd{academic competences}\DIFaddend .
+
+\section{Introduction}
+Grade repetition has been widely debated because of its consequences for students' academic performance and social relationships. Students who repeat face an additional year in the same grade and separation from their classmates, while the academic difficulties behind the decision may persist. Some studies find lower subsequent achievement among retained students, whereas others identify short-term gains that tend to fade over time \citep{allen,goos}. As for social relationships, \citet{branasjorrat} associate retention with fewer friendship nominations and greater involvement in hostile peer networks in Spain. Given these consequences, the criteria used to recommend repetition deserve particular attention. Teachers must assess students whose grades, competences, behavior and personal circumstances may provide conflicting signals. For instance, a student may have failed several subjects while having acquired the basic competences needed to progress. How teachers resolve these situations matters, since different judgments can lead to different recommendations for the same student. We therefore examine which student characteristics guide these decisions and why teachers differ in their recommendations.
+
+We show that understanding grade-retention recommendations requires separating student circumstances from teacher judgment. Teachers working with different students can have different repetition rates even if they use the same criteria. Conversely, teachers evaluating comparable students may reach different conclusions. Standardized student profiles in a vignette experiment allow us to separate these questions more directly than comparisons of `real-world' classroom repetition rates. \DIFdelbegin \DIFdel{One reason is that school selection tends to sort similar students into the same schools, meaning that teachers are typically exposed to only a limited range of student profiles rather than to students spanning the full distribution of characteristics. Our experimental design overcomes this limitation by exposing teachersto hypothetical students with systematically varying characteristics}\DIFdelend \DIFeditbegin \DIFadd{Students are sorted across schools, so classroom rates combine the circumstances teachers encounter with how they assess them. In the experiment, each teacher evaluates several standardized profiles and each profile is evaluated by many teachers. This allows us to examine both comparisons within the same task}\DIFaddend .
+
+We approach the recommendation as a judgment with two components: how the teacher interprets the student's characteristics, and how strong a case they require before recommending repetition. Teachers may give different weights to the same information or differ in their general willingness to recommend another year in the same grade. The decision framework separates these possibilities and guides our interpretation of the results.
+
+Previous studies show that teachers take more than academic performance into account. \DIFaddbegin \DIFadd{In a grading experiment in India, \mbox{%DIFAUXCMD
+\citet{hanna2012} }\hskip0pt%DIFAUXCMD
+find that exam scripts assigned a lower-caste identity receive lower scores. }\DIFaddend Comparing teacher-assigned and blindly assigned scores in Brazil, \citet{ferman} find that classroom behavior enters grading and promotion decisions. In a British experiment, \citet{doyle} find that an identical piece of written work receives less favorable evaluations when attributed to a student of lower socioeconomic status. These findings \DIFaddbegin \DIFadd{connect teacher judgment with the information accompanying academic work. They }\DIFaddend motivate examining academic information alongside conduct and social circumstances \DIFdelbegin \DIFdel{, while recognizing the differences between evaluating written work and recommending grade retention}\DIFdelend \DIFeditbegin \DIFadd{in a recommendation about whether a student should progress}\DIFaddend .
+
+Teachers' beliefs may also help explain their decisions. Tomchin and Impara \citeyearpar{tomchin} examine the reasoning underlying retention judgments, and \citet{bonvin} connects attitudes and judgments to retention decisions. Empathy, views about the role of effort and assessments of educational resources capture different considerations \citep{pajares}. We use these measures, together with teachers' professional characteristics, to examine whether teachers with different levels of harshness also differ in their reported beliefs and circumstances.
+
+Klapproth and Beyte \citeyearpar{klapproth} provide a close experimental antecedent. Their 146 participants, including 108 teachers in training and 38 practicing teachers, evaluate profiles varying in grades, subject of failure and gender. They also complete a 16-item retention-attitude questionnaire. Both studies use vignettes to connect student information and teacher characteristics to recommendations. Our larger sample of practicing teachers permits a more detailed study of disagreement and variation in teacher judgment. The profile design adds attendance, discipline and social context, and distinguishes failed subjects from basic competences. It therefore addresses conflicts between formal performance and competence rather than differences between subject domains. Our broader professional information and beliefs extending beyond retention also allow us to characterize teachers according to their proclivity to recommend grade retention.
+
+Multidimensional vignette designs allow researchers to study how several characteristics jointly enter a judgment \citep{conjoint,hainmueller2015}. In our experiment, we can compare how the same teacher responds to different student profiles and how different teachers respond to the same profile. We \DIFdelbegin \DIFdel{then examine how much of the variation in recommendations can be represented by the student information , the measured teacher characteristics and the patterns observed in teachers' decisions}\DIFdelend \DIFeditbegin \DIFadd{use these comparisons to distinguish common responses to student information from differences across teachers, and then examine how far their observed characteristics account for those differences}\DIFaddend .
+
+We study 2,520 teachers evaluating eight profiles each, varying in six attributes. The analysis addresses \DIFdelbegin \DIFdel{four }\DIFdelend \DIFeditbegin \DIFadd{three related }\DIFaddend questions. First, which student characteristics change a teacher's recommendation\DIFdelbegin \DIFdel{when the teacher evaluates different profiles? Second, how do teachers combine signals, particularly when failed subjects suggest repeating but competences suggest that the student is prepared to progress? Third}\DIFdelend , \DIFaddbegin \DIFadd{and how are they combined when grades and competences point in the same or different directions? Second, }\DIFaddend when teachers evaluate an identical profile, how often do they disagree, and \DIFdelbegin \DIFdel{how does the weight given to attributes differ across observed levels of severity? Fourth, how much of the variation in recommendations is represented by professional characteristics , reported beliefs and patterns revealed by the decisions themselves}\DIFdelend \DIFeditbegin \DIFadd{do their responses contain a pattern that extends across several decisions? Third, how far do professional characteristics and reported beliefs help explain the observed differences in recommendations}\DIFaddend ?
+
+To answer these questions, we \DIFdelbegin \DIFdel{first estimate how recommendations change with student attributes within each teacher. We then examine }\DIFdelend \DIFeditbegin \DIFadd{estimate responses to attributes within teachers, calculate }\DIFaddend disagreement over identical profiles\DIFdelbegin \DIFdel{and differences across teachers using harshness, defined as their }\DIFdelend \DIFeditbegin \DIFadd{, and describe teacher differences using harshness: the }\DIFaddend average departure from other teachers' recommendations on the same profiles. A \DIFdelbegin \DIFdel{held-out-card exercise checks whether a }\DIFdelend summary built from four responses \DIFdelbegin \DIFdel{helps }\DIFdelend \DIFeditbegin \DIFadd{is then used to }\DIFaddend anticipate the other four. \DIFdelbegin \DIFdel{Finally, we bring the student and teacher information together in a decomposition of the variation in recommendations.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\DIFdel{These comparisons help establish whether disagreement is confined to particular student profiles or also reflects differences across several decisionsby the same teacher. A teacher who recommends repetition more often than peers across the profiles they evaluate will have higher harshness. We then ask how far the professional }\DIFdelend \DIFeditbegin \DIFadd{This check helps establish whether the differences observed in a short task contain information about other decisions. We also relate harshness to the }\DIFaddend characteristics and beliefs recorded in the survey \DIFdelbegin \DIFdel{help explain these differences}\DIFdelend \DIFeditbegin \DIFadd{and use a descriptive variance allocation to bring these comparisons together}\DIFaddend .
+
+The results show that academic information has the largest role in recommendations. Failed subjects and low competences have the largest within-teacher coefficients, 54.9 and 27.2 percentage points, and reinforce one another. Attendance and discipline also matter (6.8 and 4.8 points). Complex social background moderates repetition recommendations ($-1.7$ points), whereas the average gender coefficient is small and statistically indistinguishable from zero. The \DIFdelbegin \DIFdel{contrast with higher repetition incidence among boys and disadvantaged students in population data \mbox{%DIFAUXCMD
+\citep{oecd} }\hskip0pt%DIFAUXCMD
+is compatible with disparities arising before the final promotion judgment, rather than from an additional penalty attached directly to these characteristics}\DIFdelend \DIFeditbegin \DIFadd{distinction between failed subjects and competences is especially informative: teachers recommend repetition more often when several subjects are failed despite adequate competences than when competences are low with fewer failures, while remaining divided over identical profiles in the former category}\DIFaddend .
+
+Harshness varies substantially across teachers, and \DIFdelbegin \DIFdel{disagreement is particularly pronounced for student profiles with several failed subjects combined with adequate competences. Demographic and professional }\DIFdelend \DIFeditbegin \DIFadd{a short history of decisions helps anticipate other recommendations within the same survey. Professional }\DIFaddend information and reported beliefs explain less than five percent of observed harshness variation. The \DIFdelbegin \DIFdel{decision-level decomposition assigns the largest share to student information, with substantial additional components associated with overall harshness and different responses to attributes}\DIFdelend \DIFeditbegin \DIFadd{results therefore point to both common academic priorities and differences in their application to individual profiles. For promotion criteria, the relevant issue is how teachers resolve conflicting information about performance and readiness to progress}\DIFaddend .
+
+\section{Study design and measurement}\label{sec:design}
+\subsection{\DIFdelbegin \DIFdel{Participants }\DIFdelend \DIFeditbegin \DIFadd{Decision setting, participants }\DIFaddend and questionnaire}
+The survey was collected between 14 March and 29 April 2025 among primary and secondary teachers in one Spanish region. The study plan specifies recruitment through the regional education authority and schools forwarding an online questionnaire. Participation was voluntary. Appendix~\ref{app:sample} documents participation, sample construction and comparisons with regional teacher statistics.
+
+\DIFaddbegin \DIFadd{In Spain, the national rules for primary and compulsory secondary education assign promotion decisions to the teaching team. In primary education, the tutor's information and judgment receive particular consideration. For compulsory secondary education, the rules specify progression when all subjects are passed or no more than two are failed; other cases involve the team's assessment of objectives, competences and measures likely to support progress \mbox{%DIFAUXCMD
+\citep{rd157,rd217}}\hskip0pt%DIFAUXCMD
+. Individual recommendations therefore provide an input to a collective decision, and the distinction between failed subjects and competences has an institutional counterpart. The survey elicits each teacher's recommendation within the stated card and assigned information context.
+}
+
+\DIFaddend The initial questionnaire asks about teachers' demographic and professional circumstances: their age and gender, years of teaching, educational stage, employment situation, school ownership and number of teaching groups. Teachers then complete a single-profile vignette experiment, making a binary recommendation on whether each hypothetical student should progress or repeat. The cards describe six binary characteristics: gender and whether the student comes from a complex social background, has failed 3 or more subjects, presents low basic competences, has been absent frequently, and has disciplinary problems. Two examples introduce this task before the eight experimental cards.
+
+The six vignette attributes cover academic standing, school engagement and conduct, and sociodemographic background, and have been selected based on the literature that links student characteristics with repetition. Prior research links grade retention to school grades \citep{klapprothschaltz2015retained} and academic skills \citep{davoudzadeh2015readiness}. Separate indicators of failed subjects and basic competences allow us to examine how teachers weigh these signals when they diverge. Teachers report considering attendance in retention decisions \citep{santosmonteiro2024retention}, and longitudinal evidence links teacher-rated externalizing behavior to subsequent retention \citep{mattison2018behavior}. Gender and social background address documented demographic and socioeconomic disparities in retention \citep{gonzalezbetancor2016retention,klapprothschaltz2015retained}. Varying these characteristics alongside academic and behavioral information allows us to examine whether they enter recommendations for otherwise comparable student profiles.
+
+Teachers were randomly assigned to one of eight predefined sets of eight cards, with randomized presentation order within the set. The implemented design covers 56 of the 64 possible six-attribute profiles. Gender and social background are balanced within each set, but the academic and behavioral composition differs across sets (Appendix~\ref{app:sample}). The survey also assigned \DIFdelbegin \DIFdel{policy-information contexts, including a }\DIFdelend \DIFeditbegin \DIFadd{descriptions of reinforcement support, a collective voting rule for repetition, or teacher training, alongside a }\DIFaddend control condition. \DIFaddbegin \DIFadd{Some procedures additionally elicited policy rankings before the task or reminded teachers how the assigned scenario related to that ranking. }\DIFaddend This article pools recommendations across \DIFdelbegin \DIFdel{those contexts; a }\DIFdelend \DIFeditbegin \DIFadd{these assigned contexts. The comparisons describe responses over the implemented environments, and the appendix reports the }\DIFaddend control-only attribute comparison\DIFdelbegin \DIFdel{is reported in the appendix}\DIFdelend .
+
+The student-profile decision task and the harshness measure were documented in the study's preregistration \citep{registry}. We use this registered task to study how student information and differences between teachers structure recommendations. The reconstruction, covariance comparisons, held-out-card prediction and standardized academic comparisons were developed retrospectively for the present analysis.
+
+The final questionnaire asks teachers to assess their influence on students, describe their empathy, and judge the role of effort rather than luck or family circumstances in economic outcomes. It also asks about opinions on resources for students who repeat. These questions capture professional self-perceptions and broader beliefs alongside views directly relevant to repetition. Figure~\ref{fig:timeline} shows when the two questionnaires and the decisions occur.
+
+
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[n/.style={draw,rounded corners,align=center,text width=2.7cm,minimum height=1.05cm,font=\small},>=Latex]
+\node[n] (a) {Initial professional\\and personal questions};
+\node[n,right=0.25cm of a] (b) {Examples and\\screening response};
+\node[n,right=0.25cm of b] (c) {Eight intended\\student cards};
+\node[n,right=0.25cm of c] (d) {Final questions\\on beliefs};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}
+\caption{Timing of the measurements used here, within one survey encounter. Belief reports follow the recommendations.}\label{fig:timeline}
+\end{figure}
+
+
+Before the task, teachers are shown a favorable example \DIFdelbegin \DIFdel{(student profile with no attributes associated with grade retention) and }\DIFdelend \DIFeditbegin \DIFadd{with favorable academic and behavioral information and }\DIFaddend an example combining adverse academic and behavioral characteristics. We exclude records recommending repetition for the favorable example assigned to that respondent. \DIFdelbegin \DIFdel{We do not exclude teachers who recommend }\DIFdelend \DIFeditbegin \DIFadd{Teachers recommending }\DIFaddend progression for the adverse example \DIFaddbegin \DIFadd{remain in the sample}\DIFaddend , since they may oppose repetition even in difficult cases. Our main sample then requires eight recovered experimental responses, yielding 2,520 teachers and 20,160 decisions. Models using the full set of teacher characteristics and beliefs use the common subset of 2,164 teachers and 17,312 decisions.
+\DIFaddbegin
+
+\DIFadd{Experimental responses are recovered from the recorded eight-position assignment sequence. For 618 observations in the main sample, an assigned card shares a stored response field with that teacher's example. Reconstruction retains that value once, assuming the recommendation is unchanged across presentations. The main academic coefficients remain similar when these fields are omitted, before the favorable-example exclusion, and in the control context (}\DIFaddend Appendix~\ref{app:sample}\DIFdelbegin \DIFdel{documents the response-field reconstruction, screening and sample comparisons}\DIFdelend \DIFeditbegin \DIFadd{, Table~\ref{tab:context})}\DIFaddend .
+
+\section{Decision framework and empirical strategy}\label{sec:strategy}
+\subsection{Student information and teacher judgment}
+
+A recommendation to repeat depends on how a teacher interprets the student's circumstances and what they regard as sufficient grounds for repetition. Let $x_i$ contain the six binary attributes, indexed by $k$, of student $i$. Teacher $j$ recommends repetition according to
+
+
+
+\[
+Y_{ij}=\mathbf{1}\left\{
+\sum_{k=1}^{6}(\beta_k+b_{jk})x_{ik}
++\sum_{k<\ell}\theta_{k\ell}x_{ik}x_{i\ell}
++\varepsilon_{ij}
+>\tau(z_j,a_j,u_j)
+\right\}.
+\]
+
+
+
+The left-hand side of the inequality describes the teacher's assessment of the case for repetition. Each attribute has a common weight $\beta_k$ and a teacher-specific deviation $b_{jk}$. The interaction weights $\theta_{k\ell}$ allow combinations of attributes to add something beyond their individual contributions. For example, failed subjects may carry different weight when competences are adequate or insufficient. The term $\varepsilon_{ij}$ captures influences specific to that recommendation.
+
+The right-hand side is the teacher's decision threshold. It depends on professional and demographic characteristics $z_j$, reported beliefs $a_j$, and other aspects of the teacher's general disposition $u_j$ in this decision setting. A lower threshold means that weaker reasons are sufficient to recommend repetition. The characteristics and beliefs observed in the survey may also be related to the attribute weights $b_{jk}$, allowing teachers to differ both in their overall disposition and in the information they consider important.
+
+The framework allows all six attributes to enter the judgment. Failed subjects and low competences provide academic information, while attendance and discipline can affect how the teacher interprets the student's difficulties. Gender and social background can also enter that assessment. A complex social background could, for example, weaken the case for repetition if the teacher considers its consequences particularly costly for that student.
+
+This distinction helps explain why comparable students can receive different recommendations. Teachers who give the same weights to the attributes can still disagree because they require different strengths of evidence. Teachers with different weights can also disagree about which profiles present the stronger case for repetition: one may place more weight on failed subjects and another on competences. Similar overall rates of recommendation can therefore coexist with different decisions about individual students.
+
+This framework guides the questions examined below. Within-teacher comparisons describe responses to attributes and their combinations; comparisons of identical profiles locate disagreement; and teacher-level analyses examine how observed characteristics relate to recommendations. Harshness provides an observable summary of relative recommendations. It reflects the teacher's weights and threshold together with the profiles evaluated and decision-specific influences. The empirical models and final decomposition describe these observable patterns, while the framework explains how differences in the decision process can give rise to them.
+
+\subsection{Within-teacher responses to student information}
+We compare the eight recommendations made by each teacher using linear probability models with teacher fixed effects and standard errors clustered by teacher. This allows us to account for differences in teachers' average recommendation levels, including the set of cards or policy context assigned to them. The coefficients show how recommendations change with a student attribute, adjusting for the other attributes and teacher fixed effects, within the combinations represented in our design. Both specifications use the same 20,160 decisions from 2,520 teachers.
+
+The additive model includes all six attributes. An interaction model adds failed subjects interacted with competences, absence and discipline, with Holm adjustment across those three interaction tests. The within-teacher analysis asks which student information changes recommendations, while the teacher-level models examine differences in harshness. Student attributes are denoted by $x_i$.
+
+\subsection{Harshness and disagreement between teachers}
+We define \textit{harshness} as a teacher's average deviation from other teachers' retention recommendations for the same student profiles. For each card, we subtract the proportion of other teachers recommending retention for that profile from the teacher's own decision, coded as one for retention and zero for progression. We then average these differences across the teacher's eight cards:
+
+
+
+\[
+d_{ij}=Y_{ij}-\overline Y_{i,-j},\qquad
+H^b_j=\frac{1}{8}\sum_{i\in I_j}d_{ij}.
+\]
+
+
+
+A harshness score of 0.10 means that the teacher recommends retention ten percentage points more often, on average, than other teachers evaluating the same profiles. Negative scores indicate fewer retention recommendations, while zero indicates no average difference from peers. Comparing each decision with recommendations for the same profile accounts for differences in the students assigned to each teacher.
+
+We present the distribution of $H^b$ (Figure~\ref{fig:harshness}) and use terciles to describe differences in attribute associations across observed levels of severity. The measure ranges between $-1$ and 1, with a mean of zero by construction across the 2,520 teachers. Each teacher's score summarizes a short set of responses, so the tercile comparisons describe the patterns observed in this task.
+
+Teachers with similar average harshness may nevertheless disagree about which students should repeat. We measure this disagreement by calculating, for each student profile, the proportion of distinct teacher pairs giving different recommendations. We then summarize disagreement across profiles, giving greater weight to those evaluated more frequently. We report this measure both overall and for the four combinations of failed subjects and competences.
+
+These comparisons summarize recommendations across the survey's assigned policy-information contexts and describe teacher judgment within this survey encounter. The appendix includes a control-context comparison.
+
+\subsection{Teacher characteristics and sources of decision variation}
+Harshness is the dependent variable in the teacher-level models. Model (1) includes educational stage, experience, gender, age, school ownership, reported permanent public appointment and number of teaching groups. Model (2) adds perceived teacher impact, empathy and attribution of economic position to effort rather than luck. Model (3) adds agreement that too many resources are allocated to repeaters, on its original 0--10 scale. The effort item runs from 1 (luck, family circumstances and contacts) to 10 (effort, education and merit). All models retain harshness calculated against the 2,520-teacher profile references.
+
+All three specifications use the same 2,164 complete cases. We use HC3 robust standard errors to allow for differences in residual variability across teachers, with an additional adjustment for unusual combinations of teacher characteristics.
+
+\subsection{Checking harshness with held-out recommendations}
+We then ask whether knowing four of a teacher's decisions helps anticipate the other four. To do this, we divide teachers into five groups. For each group, we estimate the predictive models using teachers in the other four groups and assess performance on the four reserved decisions of teachers in that group. This is five-fold teacher-level cross-validation. The baseline logistic model starts from the retention frequency for the full student profile and adjusts for treatment, card set and educational stage. The second predictor adds the teacher's average deviation from profile references across the four history cards. For teachers used in training, those references exclude their own responses.
+
+We evaluate the predictions using Brier loss and log loss \citep{gneiting}. Brier loss is the mean squared difference between the predicted probability and the observed binary recommendation, so a lower value means better predictions. We average losses within each teacher and then equally across teachers. To examine whether the history adds information beyond the measured characteristics, we also compare the predictors on the same 2,164 complete covariate cases, including all observed teacher characteristics and beliefs in both. Appendix~\ref{app:prediction} details the algorithm, teacher-bootstrap uncertainty, repeated partitions and the first-four/last-four check.
+
+\subsection{\DIFdelbegin \DIFdel{Decomposing variation in recommendations}\DIFdelend \DIFeditbegin \DIFadd{A descriptive synthesis of recommendation patterns}\DIFaddend }
+Finally, we bring together the information examined throughout the paper \DIFdelbegin \DIFdel{to assess how much of the variationin decisions it represents. We consider the student 's profile, the teacher's measured }\DIFdelend \DIFeditbegin \DIFadd{in a descriptive multilevel allocation of variation. The model combines student attributes and their pairwise interactions, measured teacher }\DIFaddend characteristics and beliefs, \DIFdelbegin \DIFdel{the teacher's overall }\DIFdelend \DIFeditbegin \DIFadd{observed }\DIFaddend harshness, and differences in \DIFdelbegin \DIFdel{the importance teachers give to each attribute. Harshness describes whether a teacher recommends repetition more often than peers overall. Attribute sensitivities describe which kinds of students lead that teacher to respond more strongly. Including both allows teachers with similar overall harshness to place different weights on the attributes.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\DIFdel{We estimate a linear mixed model }\DIFdelend \DIFeditbegin \DIFadd{responses to the six attributes. It is estimated }\DIFaddend on the 17,312 decisions of the 2,164 complete-case teachers\DIFdelbegin \DIFdel{:
+}%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD < %%%
+
+{\color{reviewred}
+\begin{equation*}
+Y_{ij}=\alpha+f(x_i)+z_j'\gamma+a_j'\delta+\rho H^b_j+
+\widetilde{x}_i'b_j+\varepsilon_{ij},
+\end{equation*}
+}
+
+%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD < %%%
+\DIFdel{where $f(x_i)$ contains the six student attributes and all 15 pairwise interactions, $z_j$ contains professional and demographic characteristics, and $a_j$ contains reported beliefs. Harshness $H^b_j$ describes the teacher's overall relative severity. The six elements of $b_j$ allow the response to each attribute to differ across teachers: for example, two teachers with the same overall harshness may give different additional weight to absenteeism. The centered attributes $\widetilde{x}_i$ measure deviations from their means in the complete-case decisions. The model includes a separate dispersion parameter for each sensitivity. Its main specification treats these teacher-specific deviations as uncorrelated across attributes.
+}%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD <
+%DIFDELCMD < %%%
+
+
+\DIFdel{The main specification estimates a separate variance for each attribute sensitivity, with their covariances set to zero. Appendix~\ref{app:prediction} checks how the allocation changes when correlations are allowed within three attribute pairs or among all six attributes. These alternatives fit the data better and reach a covariance boundary, but give similar aggregate shares. The appendix explains the estimates and their numerical checks.}
+
+
+%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD <
+%DIFDELCMD < %%%
+\DIFdel{For the allocation , let $\widehat m_{ij}$ be the fitted fixed part of Equation~1. We define total model-implied variance as
+}%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD < %%%
+
+{\color{reviewred}
+\begin{equation*}
+T=\operatorname{Var}(\widehat m_{ij})+
+\frac{1}{N}\sum_{ij}\widetilde{x}_i'\widehat\Sigma\widetilde{x}_i+
+\widehat\sigma^2.
+\end{equation*}
+}
+
+%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD < %%%
+\DIFdel{The total contains three parts. The first measures variation in the fitted fixed part of the model. The second measures the joint contribution of attribute sensitivities across the observed profiles; in the diagonal specification, it adds each slope variance multiplied by the mean square of its centered predictor. The third captures the remaining decision-level variation. This calculation accounts for how the student attributes vary in the observed design when measuring the contribution of the sensitivities \mbox{%DIFAUXCMD
+\citep{nakagawa}}\hskip0pt%DIFAUXCMD
+.
+}%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD <
+%DIFDELCMD < %%%
+
+
+\DIFdel{Student attributes, professional characteristics, beliefs and harshness share information, so a block's additional contribution can depend on which blocks enter first. We use a Shapley allocation to average over these possible orders \mbox{\citep{groemping}}. For each subset of the four blocks, we project the same full-model predictor onto that subset and measure the variance of the projection. A block receives its average increment across all 24 possible orders. The calculation therefore allocates the variation in one fitted predictor, keeping the estimated full model fixed throughout. Dividing these four contributions, the joint sensitivity variance and the residual variance by \mbox{$T$} gives six shares that sum to 100 percent. Each decision receives equal weight.}
+
+
+%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD <
+%DIFDELCMD < %%%
+\DIFdel{This allocation describes the }\DIFdelend \DIFeditbegin \DIFadd{. The allocation summarizes the }\DIFaddend structure of the \DIFdelbegin \DIFdel{observed recommendations, combining measured information with harshness extracted from those decisions. Restricted maximum likelihood estimates the variance components. Teacher bootstrap samples rebuild the same-profile references and harshness before refitting the full model and allocation; }\DIFdelend \DIFeditbegin \DIFadd{recorded recommendations, with harshness constructed from those same decisions. }\DIFaddend Appendix~\ref{app:prediction} \DIFdelbegin \DIFdel{reports computational details and diagnostics}\DIFdelend \DIFeditbegin \DIFadd{sets out the model, the allocation rule and its sensitivity checks}\DIFaddend .
+
+\section{Results}\label{sec:results}
+\subsection{Within teachers: how student information changes recommendations}
+Table~\ref{tab:attr} shows that academic information has the largest role in teachers' recommendations. Three or more failed subjects increase the recommendation probability by about 55 percentage points, and low basic competences by about 27 points. The two indicators describe different aspects of the student's situation: failed subjects refer to formal performance, while competences describe preparedness more broadly. \DIFaddbegin \DIFadd{Teachers respond to both pieces of information, which allows us to examine how they combine them when the two indicators diverge.
+}\DIFaddend
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Within-teacher responses to student attributes}}\label{tab:attr}
+\small
+\begin{tabular}{p{6.4cm}rr}
+\toprule
+Attribute & (1) Additive & (2) Interactions \\
+\midrule
+Three or more failed subjects & \shortstack{54.93$^{***}$\\{\scriptsize (0.71)}} & \shortstack{48.12$^{***}$\\{\scriptsize (1.11)}} \\
+Low basic competences & \shortstack{27.19$^{***}$\\{\scriptsize (0.64)}} & \shortstack{21.55$^{***}$\\{\scriptsize (0.78)}} \\
+Frequent unjustified absence & \shortstack{6.81$^{***}$\\{\scriptsize (0.43)}} & \shortstack{5.74$^{***}$\\{\scriptsize (0.54)}} \\
+Serious disciplinary problems & \shortstack{4.80$^{***}$\\{\scriptsize (0.47)}} & \shortstack{2.77$^{***}$\\{\scriptsize (0.63)}} \\
+Male student & \shortstack{0.35\\{\scriptsize (0.47)}} & \shortstack{0.33\\{\scriptsize (0.47)}} \\
+Complex social background & \shortstack{-1.71$^{***}$\\{\scriptsize (0.45)}} & \shortstack{-1.69$^{***}$\\{\scriptsize (0.45)}} \\
+Failures $\times$ low competences & -- & \shortstack{11.00$^{***}$\\{\scriptsize (1.21)}} \\
+Failures $\times$ absence & -- & \shortstack{1.32\\{\scriptsize (0.93)}} \\
+Failures $\times$ discipline & -- & \shortstack{2.22$^{*}$\\{\scriptsize (0.93)}} \\
+Teacher fixed effects & Yes & Yes \\
+Teachers & 2,520 & 2,520 \\
+Decisions & 20,160 & 20,160 \\
+\bottomrule
+\end{tabular}
+\tabnote{Coefficients in percentage points. Both specifications use the same eight decisions from each teacher. Teacher-clustered SE; the three interaction stars use Holm-adjusted p-values. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+
+
+
+Attendance and conduct retain a role beyond the academic indicators. Frequent unjustified absence adds 6.81 points, and serious disciplinary problems add 4.80 points. \DIFdelbegin \DIFdel{Teachers }\DIFdelend \DIFeditbegin \DIFadd{For profiles with the same academic and sociodemographic information, these attributes still change the recommendation. Teachers therefore }\DIFaddend incorporate information about engagement and behavior \DIFdelbegin \DIFdel{when deciding between promotion and repetition}\DIFdelend \DIFeditbegin \DIFadd{alongside the description of academic preparation}\DIFaddend .
+
+Student gender makes little difference to the average recommendation: the male-student coefficient is only 0.35 percentage points and is not statistically distinguishable from zero. A complex social background reduces repetition recommendations by 1.71 points. \DIFdelbegin \DIFdel{These results contrast with the higher population incidence of repetition among boys and disadvantaged students \mbox{%DIFAUXCMD
+\citep{oecd}}\hskip0pt%DIFAUXCMD
+, but are compatible with disparities arising from the academic and school circumstances students bring to the promotion decision, rather than an additional penalty attached directly to their group. The background result is also compatible with teachers taking difficult circumstances into account in a compensatory way}\DIFdelend \DIFeditbegin \DIFadd{The average recommendation is thus more responsive to academic and behavioral information than to these two sociodemographic labels. We return to their contrast with population repetition patterns in the discussion}\DIFaddend .
+
+The interaction specification in column (2) of Table~\ref{tab:attr} shows that failed subjects and low competences reinforce one another. Low competences add 21.55 percentage points when the failed-subject indicator is absent and 32.55 when it is present, a difference of 11.00 points that survives Holm adjustment across the three interaction tests. The interaction of failures with discipline is smaller (2.22 points) but also survives this adjustment; the attendance interaction is imprecise. Thus \DIFdelbegin \DIFdel{combining academic difficulties produces the strongest reinforcement}\DIFdelend \DIFeditbegin \DIFadd{the two academic indicators reinforce one another when they coincide}\DIFaddend , alongside a more modest additional role for discipline when subjects are failed. The \DIFdelbegin \DIFdel{next section examines cases in which academic signals }\DIFdelend \DIFeditbegin \DIFadd{comparison across teachers then asks how recommendations differ when grades and competences }\DIFaddend point in different directions.
+
+\subsection{Between teachers: \DIFdelbegin \DIFdel{harshness, contested cases }\DIFdelend \DIFeditbegin \DIFadd{overall severity }\DIFaddend and \DIFdelbegin \DIFdel{descriptive terciles}\DIFdelend \DIFeditbegin \DIFadd{disagreement on academic profiles}\DIFaddend }
+Figure~\ref{fig:harshness} introduces the distribution of harshness. Teachers are compared with peers evaluating the same six-attribute profiles. With eight responses per teacher, mean harshness is zero and its standard deviation is 18.54 points.
+
+
+
+\begin{figure}[!htbp]
+\centering\begingroup\color{black}
+\includegraphics[width=.94\linewidth]{../../3. Output/paper_A/figures/harshness_distribution.png}
+\caption{\textcolor{black}{Distribution of harshness among 2,520 teachers, using 12.5-percentage-point bins centered on zero and equal weight per teacher. Negative values indicate fewer repetition recommendations than peers evaluating the same profiles; positive values indicate more.}}\label{fig:harshness}
+\endgroup\end{figure}
+
+
+
+
+Across the 56 profiles, the frequency-weighted probability that two teachers give different recommendations for the same profile is 25.06 percent. Table~\DIFdelbegin \DIFdel{2 shows that disagreement is greatest }\DIFdelend \DIFeditbegin \DIFadd{\ref{tab:standardized} compares the four academic categories while giving the other four attributes identical weights over their common support. Teachers disagree in 49.09 percent of pairs }\DIFaddend for students with several failed subjects but adequate competences\DIFdelbegin \DIFdel{: teachers disagree in 49.09 percent of pairs. When }\DIFdelend \DIFeditbegin \DIFadd{, compared with 4.54 percent when }\DIFaddend neither academic difficulty is present\DIFdelbegin \DIFdel{, disagreement is 5.41 percent}\DIFdelend . The two conflicting academic categories also have different repetition rates: \DIFdelbegin \DIFdel{51.67 }\DIFdelend \DIFeditbegin \DIFadd{51.66 }\DIFaddend percent for several failures with adequate competences, compared with 23.77 percent for low competences with \DIFdelbegin \DIFdel{few failures. Teachers thus respond strongly to academic information on average, while remaining divided when the two indicators point in different directions}\DIFdelend \DIFeditbegin \DIFadd{fewer than three failures. Both the division over individual profiles and the average recommendation therefore depend on which academic indicator points toward repetition}\DIFaddend .
+
+
+
+\DIFdelbegin
+\begin{table}[!htbp]
+\centering\begingroup\color{reviewred}
+\caption*{\textcolor{reviewred}{\textbf{Original Table 2 --- removed or relocated.} Academic profiles and disagreement on the same six-attribute profile}}
+\small
+\begin{tabular}{p{7.2cm}rrr}
+\toprule
+Failed subjects / competences & Repeat (\%) & SE & Disagree (\%) \\
+\midrule
+Fewer than three / adequate competence & 2.82 & 0.23 & 5.41 \\
+Fewer than three / low competence & 23.77 & 0.78 & 35.60 \\
+Three or more / adequate competence & 51.67 & 0.97 & 49.09 \\
+Three or more / low competence & 86.00 & 0.60 & 23.99 \\
+\bottomrule
+\end{tabular}
+\tabnote{Observed category repetition rates with teacher-clustered SE. Disagreement is calculated between distinct teachers within each six-attribute profile, then averaged by response frequency within the category. Other attributes retain their observed category distributions. 2,520 teachers and 20,160 decisions.}
+
+\endgroup\end{table}
+
+\DIFdelend \DIFeditbegin
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Academic comparisons with identical other-attribute composition}}\label{tab:standardized}
+\small
+\begin{tabular}{p{7cm}rr}
+\toprule
+Failed subjects / competences & Repeat (\%) & Disagree (\%) \\
+\midrule
+Fewer than three / adequate & 2.34 (0.25) & 4.54 (0.48) \\
+Fewer than three / low & 23.77 (0.75) & 35.60 (0.77) \\
+Three or more / adequate & 51.66 (0.98) & 49.09 (0.23) \\
+Three or more / low & 85.13 (0.74) & 25.17 (1.01) \\
+\bottomrule
+\end{tabular}
+\tabnote{Uniform weights on the same twelve combinations of gender, background, absence and discipline in all four academic categories: 48 profiles, 17,636 decisions from the Main cohort of 2,520 teachers. Teacher-bootstrap SE in parentheses (1,999 draws).}
+
+\endgroup\end{table}
+
+\DIFaddend
+
+
+
+A retention rate of 50 percent among students with low competences could arise even if teachers agreed on every profile. For example, they might agree to recommend retention when low competences are accompanied by failed subjects, frequent absence and disciplinary problems, and agree on progression when low competences are the only difficulty presented. The average would then combine different decisions about different students. To establish whether teachers also differ in their recommendations when presented with exactly the same student information, we calculate disagreement between teachers evaluating profiles that are identical in all six attributes, and then summarize it within each academic category.
+
+The \DIFdelbegin \DIFdel{high disagreement for failures with adequate competences concerns teachers evaluating the same information.
+The pattern also holds when we give the other four attributes identical weights across academic categories on their common support (}\DIFdelend \DIFeditbegin \DIFadd{failure-only category combines the stronger average case for repetition of the two conflicting academic categories with the greatest division over identical profiles. Teachers share a broad response to academic difficulties and remain divided over how to assess students whose grades and competences point in different directions. Appendix~\ref{app:harshness} reports the corresponding observed-composition comparison and contrasts over common support.
+}
+
+\DIFadd{An exploratory comparison also finds a larger contrast between the two conflicting academic profiles among secondary teachers. After accounting for experience, age and resource agreement, it exceeds the primary-teacher contrast by 17.89 percentage points (SE 2.67; }\DIFaddend Appendix~\ref{app:harshness}, \DIFdelbegin \DIFdel{Tables~10--11}\DIFdelend \DIFeditbegin \DIFadd{Table~\ref{tab:moderation}}\DIFaddend ).
+
+We next use harshness terciles to compare teachers who recommend repetition less or more often than peers. Tables~\ref{tab:tercsummary} and~\ref{tab:tercslopes} show their characteristics and \DIFdelbegin \DIFdel{the weight they give to student attributes}\DIFdelend \DIFeditbegin \DIFadd{attribute associations}\DIFaddend . The lower and upper terciles have mean harshness of $-20.51$ and 18.90 points. Their demographic and professional characteristics overlap substantially: mean age differs by about two years, and women constitute approximately two-thirds of each group. Secondary teachers account for 42.6 percent of the lower tercile and 54.5 percent of the upper. Agreement that repeaters receive too many resources rises from 3.07 to 4.02 on the 0--10 scale. Effort attribution averages close to seven in all three groups.
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Teacher characteristics across observed harshness terciles}}\label{tab:tercsummary}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Characteristic & Lower & Middle & Upper \\
+\midrule
+Teachers & 840 & 795 & 885 \\
+Mean harshness (pp) & -20.51 & 0.62 & 18.90 \\
+Age (years) & 46.36 & 44.68 & 44.17 \\
+Experience (years) & 18.09 & 16.58 & 15.77 \\
+Secondary (\%) & 42.62 & 50.31 & 54.46 \\
+Female teachers (\%) & 68.93 & 67.18 & 67.29 \\
+Effort attribution (1--10) & 7.08 & 7.03 & 7.19 \\
+Excess resources (0--10) & 3.07 & 3.50 & 4.02 \\
+\bottomrule
+\end{tabular}
+\tabnote{Groups use Main-sample harshness and empirical tercile cutoffs. Ties produce unequal group sizes. Available covariate responses are used within each group; the complete-case regression sample is defined separately.}
+
+\endgroup\end{table}
+
+
+
+
+Table~\ref{tab:tercslopes} compares the within-teacher attribute coefficients across the same harshness terciles. The failed-subject coefficient is about 32 points in the lower tercile and 66 in the other two, while the competence coefficient stays between 27 and 28 points. The difference between the groups is therefore much larger for failed subjects than for competences. Absence has a positive coefficient in all three terciles, largest in the middle group. Discipline has positive coefficients in the lower and middle groups but a negative coefficient in the upper group. These groups are formed from the teachers' responses and describe how attribute associations vary in the observed sample. \DIFdelbegin \DIFdel{This motivates including differences in attribute sensitivities alongside overall harshness in the final decomposition}\DIFdelend \DIFeditbegin \DIFadd{The following check examines whether a summary based on some responses helps anticipate other decisions}\DIFaddend .
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Within-teacher attribute coefficients across harshness terciles}}\label{tab:tercslopes}
+\small
+\begin{tabular}{p{6.1cm}rrr}
+\toprule
+Attribute & Lower & Middle & Upper \\
+\midrule
+Three or more failed subjects & \shortstack{31.93$^{***}$\\{\scriptsize (0.81)}} & \shortstack{66.08$^{***}$\\{\scriptsize (1.34)}} & \shortstack{66.28$^{***}$\\{\scriptsize (1.09)}} \\
+Low basic competences & \shortstack{27.33$^{***}$\\{\scriptsize (0.91)}} & \shortstack{28.05$^{***}$\\{\scriptsize (1.31)}} & \shortstack{26.58$^{***}$\\{\scriptsize (1.06)}} \\
+Frequent unjustified absence & \shortstack{6.49$^{***}$\\{\scriptsize (0.68)}} & \shortstack{10.54$^{***}$\\{\scriptsize (0.56)}} & \shortstack{3.55$^{***}$\\{\scriptsize (0.84)}} \\
+Serious disciplinary problems & \shortstack{8.78$^{***}$\\{\scriptsize (0.88)}} & \shortstack{7.55$^{***}$\\{\scriptsize (0.59)}} & \shortstack{-1.73\\{\scriptsize (0.92)}} \\
+Male student & \shortstack{2.10$^{**}$\\{\scriptsize (0.74)}} & \shortstack{-1.41\\{\scriptsize (0.84)}} & \shortstack{0.99\\{\scriptsize (0.73)}} \\
+Complex social background & \shortstack{-0.66\\{\scriptsize (0.82)}} & \shortstack{-3.00$^{***}$\\{\scriptsize (0.76)}} & \shortstack{-2.23$^{**}$\\{\scriptsize (0.75)}} \\
+\bottomrule
+\end{tabular}
+\tabnote{Separate within-teacher regressions for observed harshness terciles; coefficients in percentage points and teacher-clustered SE. These response-defined groups describe differences in attribute associations. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+
+
+
+Because harshness is calculated from only eight responses, some observed differences between teachers may reflect individual decisions rather than a pattern extending across the task. As a robustness check, we therefore calculate harshness using four responses and examine whether it helps predict the other four. This allows us to assess whether the measure contains information about recommendations beyond those used to construct it. Using four responses to predict the other four reduces \DIFdelbegin \DIFdel{prediction error }\DIFdelend \DIFeditbegin \DIFadd{probability prediction error (Brier loss) }\DIFaddend by 12.5 percent relative to a model using student profiles\DIFdelbegin \DIFdel{and assignment context alone}\DIFdelend \DIFeditbegin \DIFadd{, assignment context and educational stage}\DIFaddend . The improvement remains when observed teacher characteristics and beliefs are included, and when the first four responses are used to predict the last four. \DIFdelbegin \DIFdel{Teachers' responses therefore }\DIFdelend \DIFeditbegin \DIFadd{In a separate comparison, retaining which academic profiles generated the history responses reduces Brier loss by 5.0 percent relative to a flexible general-severity model. These checks show that teachers' responses }\DIFaddend contain information about their other recommendations \DIFdelbegin \DIFdel{that the measured characteristics do not fully capture}\DIFdelend \DIFeditbegin \DIFadd{within the same encounter}\DIFaddend . Appendix~\ref{app:prediction} reports the \DIFdelbegin \DIFdel{prediction procedure}\DIFdelend \DIFeditbegin \DIFadd{procedures}\DIFaddend , uncertainty estimates and \DIFdelbegin \DIFdel{sensitivity checks}\DIFdelend \DIFeditbegin \DIFadd{sensitivities}\DIFaddend .
+
+\subsection{Teacher characteristics and \DIFdelbegin \DIFdel{the decomposition }\DIFdelend \DIFeditbegin \DIFadd{a synthesis }\DIFaddend of \DIFdelbegin \DIFdel{decisions}\DIFdelend \DIFeditbegin \DIFadd{recommendation patterns}\DIFaddend }
+Table~\ref{tab:char} compares models of harshness on the same 2,164 teachers. Professional and demographic characteristics account for 2.58 percent of its observed variation; adding general beliefs raises this to 2.88 percent, and adding agreement about resources raises it to 4.68 percent. Secondary teachers are somewhat more severe on average, and older teachers less severe when compared at the same level of experience. Experience itself has a small, uncertain coefficient. Despite these associations, most of the variation in harshness remains unexplained by the measured characteristics.
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Observed characteristics associated with harshness}}\label{tab:char}
+\small
+\begin{tabular}{p{6.5cm}rrr}
+\toprule
+Characteristic & (1) & (2) & (3) \\
+\midrule
+Constant & \shortstack{10.21$^{***}$\\{\scriptsize (2.90)}} & \shortstack{8.20\\{\scriptsize (4.69)}} & \shortstack{5.17\\{\scriptsize (4.66)}} \\
+Secondary stage & \shortstack{4.05$^{***}$\\{\scriptsize (0.87)}} & \shortstack{4.10$^{***}$\\{\scriptsize (0.90)}} & \shortstack{3.43$^{***}$\\{\scriptsize (0.90)}} \\
+Experience (years) & \shortstack{0.03\\{\scriptsize (0.08)}} & \shortstack{0.03\\{\scriptsize (0.08)}} & \shortstack{0.01\\{\scriptsize (0.08)}} \\
+Female teacher & \shortstack{0.09\\{\scriptsize (0.85)}} & \shortstack{-0.08\\{\scriptsize (0.86)}} & \shortstack{-0.06\\{\scriptsize (0.86)}} \\
+Age (years) & \shortstack{-0.30$^{***}$\\{\scriptsize (0.08)}} & \shortstack{-0.31$^{***}$\\{\scriptsize (0.08)}} & \shortstack{-0.27$^{***}$\\{\scriptsize (0.08)}} \\
+Public school & \shortstack{0.17\\{\scriptsize (1.47)}} & \shortstack{0.35\\{\scriptsize (1.47)}} & \shortstack{-0.37\\{\scriptsize (1.49)}} \\
+Reported permanent public appointment & \shortstack{0.25\\{\scriptsize (1.12)}} & \shortstack{0.27\\{\scriptsize (1.12)}} & \shortstack{0.41\\{\scriptsize (1.11)}} \\
+Teaching groups & \shortstack{0.03\\{\scriptsize (0.15)}} & \shortstack{0.03\\{\scriptsize (0.15)}} & \shortstack{0.01\\{\scriptsize (0.14)}} \\
+Perceived teacher impact (0--10) & -- & \shortstack{-0.10\\{\scriptsize (0.28)}} & \shortstack{-0.03\\{\scriptsize (0.27)}} \\
+Empathy (1--5) & -- & \shortstack{-0.19\\{\scriptsize (0.70)}} & \shortstack{-0.09\\{\scriptsize (0.71)}} \\
+Effort attribution (1--10) & -- & \shortstack{0.57$^{*}$\\{\scriptsize (0.22)}} & \shortstack{0.39\\{\scriptsize (0.22)}} \\
+Excess resources for repeaters (0--10) & -- & -- & \shortstack{0.88$^{***}$\\{\scriptsize (0.15)}} \\
+Teachers & 2,164 & 2,164 & 2,164 \\
+$R^2$ (\%) & 2.58 & 2.88 & 4.68 \\
+\bottomrule
+\end{tabular}
+\tabnote{Outcome: harshness, in percentage points, retaining the Main-sample profile references. Column (1) includes professional/demographic characteristics; (2) adds general beliefs; (3) adds excess-resource agreement. HC3 SE use a t reference with residual degrees of freedom. All columns use the same 2,164 teachers. Covariates retain their original units. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+
+
+
+Agreement that too many resources are devoted to repeaters has the clearest belief association. In the full specification, a one-standard-deviation difference in resource agreement (2.88 scale points) corresponds to 2.54 percentage points of harshness. A one-standard-deviation age difference (8.79 years) corresponds to 2.41 points lower harshness, conditional on experience and the other covariates. The corresponding effort contrast is 0.71 points for 1.83 scale points and is less precise once resource agreement is included. Perceived impact and empathy add little.
+
+\DIFdelbegin \DIFdel{Figure~3 shows how the variation in recommendations is divided among the components of the final model. Harshness captures the teacher's overall severity, while attribute sensitivities allow the same information to have different weights for different teachers, as illustrated by the tercile comparisons }\DIFdelend \DIFeditbegin \DIFadd{These associations identify average differences across teachers, while the low explanatory power shows that similar observed circumstances can accompany different recommendations. The distinction matters for interpreting teacher information: stage, age and beliefs characterize some average patterns, but leave most observed differences in harshness to be understood through other aspects of the decision process.
+}
+
+\DIFadd{Figure~\ref{fig:variance} brings the comparisons together in a descriptive allocation of model-implied variance}\DIFaddend . Student attributes and their pairwise interactions account for 47.92 percent\DIFdelbegin \DIFdel{of model-implied variance. Professional and demographic characteristics contribute 0.18 percent }\DIFdelend \DIFeditbegin \DIFadd{, observed harshness for 12.78 percent and attribute sensitivities for 18.80 percent. Professional characteristics }\DIFaddend and reported beliefs \DIFaddbegin \DIFadd{each contribute }\DIFaddend 0.18 percent\DIFdelbegin \DIFdel{. Observed harshness contributes 12.78 percent, while differences in teachers' attribute sensitivities contribute 18.80 percent . The }\DIFdelend \DIFeditbegin \DIFadd{, with 20.13 percent assigned to the }\DIFaddend remaining decision-level component\DIFdelbegin \DIFdel{is 20.13 percent. }\DIFdelend \DIFeditbegin \DIFadd{. The allocation summarizes the structure of the recorded responses under the model set out in Appendix~\ref{app:prediction}.
+}\DIFaddend
+
+The \DIFdelbegin \DIFdel{sensitivity component helps explain how teacherscan have similar overall harshness yet disagree on individual students. One teacher may respond more strongly to failed subjects, while another places more weight on absence or discipline. The model measures these differences jointly across all six attributes. }%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD < %%%
+
+\begin{figure}[!htbp]
+\centering\begingroup\color{reviewred}
+\fcolorbox{reviewred}{white}{\includegraphics[width=.90\linewidth]{../../3. Output/paper_A/figures/variance_partition.png}}
+\caption*{\textcolor{reviewred}{\textbf{Original Figure 3 --- removed or relocated.} Model-based allocation of variation in recorded recommendations. Shares sum to 100 percent under the allocation defined in Equations~\ref{eq:decomposition}--\ref{eq:variance_total}. The lower panel reports estimates and one teacher-bootstrap standard error, based on 199 resamples. Harshness is constructed from the observed decisions; the total represented share of 79.87 percent describes within-sample structure.}}
+\endgroup\end{figure}
+
+%DIFDELCMD <
+
+%DIFDELCMD <
+%DIFDELCMD < %%%
+\DIFdel{Together, measured information and teacher-specific response patterns represent 79.87 percent of model-implied variance. This gives a summary of how much variation the information assembled in the paper represents within the observed }\DIFdelend \DIFeditbegin \DIFadd{allocation gives a model-based summary of the distinction between student information, teachers' overall relative severity and their responses to particular attributes. The reserved-card exercise provides the separate evidence about anticipating other recommendations. Together, the comparisons show why observed teacher characteristics offer only a partial account of the differences visible in the }\DIFaddend decisions.
+
+
+\DIFdelbegin \DIFdel{The allocation is broadly similar across alternative reconstruction and reference choices, while omitting the favorable-example exclusion produces a larger shift toward harshness (Appendix~\ref{app:sample}, Table~8).
+}\DIFdelend \DIFeditbegin
+\begin{figure}[!htbp]
+\centering\begingroup\color{revieworange}
+\includegraphics[width=.94\linewidth]{../../3. Output/paper_A/figures/variance_partition.png}
+\caption{\textcolor{revieworange}{Model-based allocation of variation in recorded recommendations. Shares sum to 100 percent under the allocation defined in Equations~\ref{eq:decomposition}--\ref{eq:variance_total}. The lower panel reports estimates and one teacher-bootstrap standard error, based on 199 resamples. Harshness is constructed from the observed decisions; the allocation describes within-sample structure.}}\label{fig:variance}
+\endgroup\end{figure}
+
+\DIFaddend
+
+
+
+\section{Discussion}\label{sec:discussion}
+Academic information has a large role in teachers' recommendations, but failed subjects and competences convey different information. Their joint presence strengthens the recommendation to repeat, while several failed subjects with adequate competences leave teachers especially divided. \DIFaddbegin \DIFadd{Formal course performance can therefore provide a stronger case for repetition than a description of low basic competences with fewer failures. }\DIFaddend The decision framework helps interpret this result: teachers may give different weights to the two academic indicators or require different strengths of evidence before recommending repetition. \DIFdelbegin \DIFdel{Understanding their recommendations therefore requires considering both how they interpret the student's information and what they regard as sufficient grounds for another year in the same grade}\DIFdelend \DIFeditbegin \DIFadd{The relevant issue for promotion criteria is how teachers resolve that conflict when assessing readiness to progress}\DIFaddend .
+
+Attendance and discipline show that teachers also consider engagement and behavior. This is consistent with evidence that behavior enters grading and promotion judgments \citep{ferman}\DIFdelbegin \DIFdel{, although our coefficients leave open whether teachers expect educational gains or apply normative criteria. The negative complex-background coefficient is compatible with teachers taking the costs of repetition into account. Studies finding less favorable grading of identical work attributed to low-SES students \mbox{%DIFAUXCMD
+\citep{doyle} }\hskip0pt%DIFAUXCMD
+concern a different decision and a different description of background. Similarly, the connection between gender differences in grading and subsequent achievement \mbox{%DIFAUXCMD
+\citep{terrier} }\hskip0pt%DIFAUXCMD
+concerns a wider educational process than the recommendations studied here.
+Our comparisons hold the stated student information constant when examining how background and gender enter the repetition decision.
+}\DIFdelend \DIFeditbegin \DIFadd{. Their additional role means that recommendations respond to how the student participates in schooling as well as to academic preparation. Explaining a recommendation therefore requires making clear how this information enters the assessment of whether another year in the same grade would help.
+}\DIFaddend
+
+Harshness allows us to compare teachers after accounting for the profiles they evaluated. Its distribution shows substantial differences in overall severity, while the tercile comparisons \DIFdelbegin \DIFdel{show that teachers also give different weights to }\DIFdelend \DIFeditbegin \DIFadd{describe different patterns of association with }\DIFaddend the attributes. \DIFdelbegin \DIFdel{The multilevel analysis brings these differences together. Measured teacher characteristics and beliefs account for little variation, whereas the patterns observed in teachers' decisions account for considerably more. Moreover, knowing }\DIFdelend \DIFeditbegin \DIFadd{Knowing }\DIFaddend four decisions improves predictions of other recommendations even when \DIFdelbegin \DIFdel{the }\DIFdelend measured teacher characteristics and beliefs are included. \DIFaddbegin \DIFadd{This gives the observed differences a further interpretation: a teacher's responses carry information about other judgments within the task, beyond the circumstances recorded in the questionnaire.
+}\DIFaddend
+
+This is relevant for interpreting the associations with educational stage, age and resource agreement. These associations are present, but teachers with similar observed characteristics still differ substantially. Consequently, those characteristics alone provide a limited basis for identifying which particular teachers will recommend repetition more often. The \DIFdelbegin \DIFdel{decomposition suggests looking at the criteria teachers apply to student information as well as their overall severity. More specific measures of perceived benefits, costs and alternatives might help explain these differences, although their contribution would need to be assessed with additional evidence. }\DIFdelend \DIFeditbegin \DIFadd{differences visible in the decisions concern both the overall frequency of recommendation and the profiles that lead teachers to recommend repetition. The descriptive allocation summarizes those patterns under a common specification.
+}\DIFaddend
+
+The vignette experiment allows us to compare teachers evaluating the same information and to observe how each teacher responds to different student profiles. This is particularly useful for interpreting differences associated with social background. Disadvantaged students repeat more frequently in population data \DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
+\citep{oecd}}\hskip0pt%DIFAUXCMD
+}\DIFaddend , where their social circumstances vary alongside academic performance and school experiences. In our experiment, by contrast, describing a complex social background reduces retention recommendations when the other student attributes are held constant. \DIFaddbegin \DIFadd{The contrast is compatible with teachers taking difficult circumstances into account in a compensatory way at the recommendation stage. It also leaves open the role of earlier academic and school experiences in population disparities. The small average gender coefficient provides a similar contrast with the higher population incidence of repetition among boys. Evidence on grading and subsequent achievement \mbox{%DIFAUXCMD
+\citep{doyle,terrier} }\hskip0pt%DIFAUXCMD
+concerns other stages and descriptions of this educational process. }\DIFaddend Standardizing the profiles \DIFdelbegin \DIFdel{thus }\DIFdelend allows us to \DIFdelbegin \DIFdel{distinguish }\DIFdelend \DIFeditbegin \DIFadd{isolate }\DIFaddend the response to \DIFdelbegin \DIFdel{this information from the broader pattern of disadvantage associated with repetition.
+}\DIFdelend \DIFeditbegin \DIFadd{the stated information within the recommendation task.
+}
+
+\DIFaddend The results concern recommendations based on the information shown in the cards. Participation is voluntary, and the regional composition comparison shows overrepresentation of public-school teachers and middle age groups. The availability of final belief responses is also selective. \DIFaddbegin \DIFadd{The pooled results average across the survey's assigned information contexts. Appendix~\ref{app:sample} documents these features and the reconstruction checks, including the control comparison.
+}\DIFaddend
+
+These findings suggest that clarifying promotion decisions requires discussing how teachers interpret conflicting information and what they expect repetition to achieve, alongside identifying the academic difficulties themselves. \DIFaddbegin \DIFadd{Guidance that refers to both grades and competences needs to explain how the two should be combined when they diverge and how attendance, behavior and personal circumstances enter that judgment. The experiment identifies the student profiles for which this discussion is especially relevant.
+}\DIFaddend
+
+\enlargethispage{2\baselineskip}
+\section{Conclusion}\label{sec:conclusion}
+Student characteristics have a clear role in teachers' repetition recommendations. Failed subjects and low competences have the largest coefficients, attendance and discipline add information, and a complex social background reduces the recommendation probability. \DIFdelbegin \DIFdel{However, teachers remain divided over comparable students, especially when }\DIFdelend \DIFeditbegin \DIFadd{The academic indicators reinforce one another when they coincide, while conflicting }\DIFaddend grades and competences \DIFdelbegin \DIFdel{point in different directions. }\DIFdelend \DIFeditbegin \DIFadd{produce both different average recommendations and pronounced disagreement over identical profiles. Understanding the recommendation therefore requires considering how the information is combined as well as which difficulties are present.
+}\DIFaddend
+
+The observed professional characteristics and beliefs explain little of the differences in harshness. \DIFdelbegin \DIFdel{The decision-level decomposition shows that both overall severity and differences in the weight given to individual attributes contribute to the variation in recommendations. The predictive exercise also shows that a }\DIFdelend \DIFeditbegin \DIFadd{A }\DIFaddend short history of a teacher's decisions helps anticipate other recommendations within the same survey encounter\DIFdelbegin \DIFdel{.
+}\DIFdelend \DIFeditbegin \DIFadd{, and retaining the academic pattern of those responses adds information beyond a flexible summary of general severity. Teachers with similar observed circumstances can therefore display different patterns of recommendation. The multilevel allocation provides a descriptive synthesis of those differences.
+}\DIFaddend
+
+These results suggest that understanding retention decisions requires examining the student's circumstances together with the criteria teachers use to decide whether another year in the same grade would help. \DIFaddbegin \DIFadd{By making comparable student information available across teachers, the experiment identifies where shared academic priorities coexist with different judgments. This provides a basis for discussing how promotion criteria address conflicting information about readiness to progress.
+}\DIFaddend
+
+\clearpage\begin{thebibliography}{99}\small\setstretch{1.0}\setlength{\itemsep}{5pt}
+\bibitem[Allen et al.(2009)]{allen} \color{reused} Allen, C. S., Chen, Q., Willson, V. L., \& Hughes, J. N. (2009). Quality of research design moderates effects of grade retention on achievement: A meta-analytic, multilevel analysis. \textit{Educational Evaluation and Policy Analysis, 31}(4), 480--499. \url{https://doi.org/10.3102/0162373709352239}
+\bibitem[Bonvin(2003)]{bonvin} \color{reused} Bonvin, P. (2003). The role of teacher attitudes and judgement in decision-making: The case of grade retention. \textit{European Educational Research Journal, 2}(2), 277--294. \url{https://doi.org/10.2304/eerj.2003.2.2.6}
+\bibitem[Bra\~nas-Garza \& Jorrat(2025)]{branasjorrat} Bra\~nas-Garza, P., \& Jorrat, D. (2025). La repetici\'on perjudica la inclusi\'on social en la escuela. \textit{Revista de Educaci\'on, 409}, 28--58. \url{https://doi.org/10.4438/1988-592X-RE-2025-409-685}
+\bibitem[Davoudzadeh et al.(2015)]{davoudzadeh2015readiness} \color{reused} Davoudzadeh, P., McTernan, M. L., \& Grimm, K. J. (2015). Early school readiness predictors of grade retention from kindergarten through eighth grade: A multilevel discrete-time survival analysis approach. \textit{Early Childhood Research Quarterly, 32}, 183--192. \url{https://doi.org/10.1016/j.ecresq.2015.04.005}
+\bibitem[Doyle et al.(2023)]{doyle} Doyle, L., Easterbrook, M. J., \& Harris, P. R. (2023). Roles of socioeconomic status, ethnicity and teacher beliefs in academic grading. \textit{British Journal of Educational Psychology, 93}(1), 91--112. \url{https://doi.org/10.1111/bjep.12541}
+\bibitem[Ferman \& Fontes(2022)]{ferman} Ferman, B., \& Fontes, L. F. (2022). Assessing knowledge or classroom behavior? Evidence of teachers' grading bias. \textit{Journal of Public Economics, 216}, Article 104773. \url{https://doi.org/10.1016/j.jpubeco.2022.104773}
+\bibitem[Garijo-Campos et al.(2025)]{registry} \color{reused} Garijo-Campos, I., Alfonso, A., Jorrat, D., Sanchez, A., \& Bra\~nas-Garza, P. (2025). \textit{Exploring teachers repetition biases with a survey experiment} [AEA RCT Registry, AEARCTR-0015120, version 1.0]. \url{https://doi.org/10.1257/rct.15120-1.0}
+\bibitem[Gonz\'alez-Betancor \& L\'opez-Puig(2016)]{gonzalezbetancor2016retention} \color{reused} Gonz\'alez-Betancor, S. M., \& L\'opez-Puig, A. J. (2016). Grade retention in primary education is associated with quarter of birth and socioeconomic status. \textit{PLOS ONE, 11}(11), Article e0166431. \url{https://doi.org/10.1371/journal.pone.0166431}
+\bibitem[Gneiting \& Raftery(2007)]{gneiting} Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \textit{Journal of the American Statistical Association, 102}(477), 359--378. \url{https://doi.org/10.1198/016214506000001437}
+\bibitem[Goos et al.(2021)]{goos} \color{reused} Goos, M., Pipa, J., \& Peixoto, F. (2021). Effectiveness of grade retention: A systematic review and meta-analysis. \textit{Educational Research Review, 34}, Article 100401. \url{https://doi.org/10.1016/j.edurev.2021.100401}
+\bibitem[Gr\"omping(2006)]{groemping} \color{reused} Gr\"omping, U. (2006). Relative importance for linear regression in R: The package relaimpo. \textit{Journal of Statistical Software, 17}(1), 1--27. \url{https://doi.org/10.18637/jss.v017.i01}
+\DIFaddbegin \bibitem[Hanna \& Linden(2012)]{hanna2012} \DIFadd{Hanna, R. N., \& Linden, L. L. (2012). Discrimination in grading. }\textit{American Economic Journal: Economic Policy, 4}(4)\DIFadd{, 146--168. }\url{https://doi.org/10.1257/pol.4.4.146}
+\DIFaddend \bibitem[Hainmueller et al.(2015)]{hainmueller2015} Hainmueller, J., Hangartner, D., \& Yamamoto, T. (2015). Validating vignette and conjoint survey experiments against real-world behavior. \textit{Proceedings of the National Academy of Sciences, 112}(8), 2395--2400. \url{https://doi.org/10.1073/pnas.1416587112}
+\bibitem[Hainmueller et al.(2014)]{conjoint} \color{reused} Hainmueller, J., Hopkins, D. J., \& Yamamoto, T. (2014). Causal inference in conjoint analysis: Understanding multidimensional choices via stated preference experiments. \textit{Political Analysis, 22}(1), 1--30. \url{https://doi.org/10.1093/pan/mpt024}
+\bibitem[Klapproth \& Beyte(2026)]{klapproth} \color{reused} Klapproth, F., \& Beyte, C. (2026). GPA, student gender, school subject, and teacher attitudes in grade retention decisions: An experimental study. \textit{European Journal of Psychology of Education, 41}, Article 24. \url{https://doi.org/10.1007/s10212-026-01072-7}
+\bibitem[Klapproth \& Schaltz(2015)]{klapprothschaltz2015retained} \color{reused} Klapproth, F., \& Schaltz, P. (2015). Who is retained in school, and when? Survival analysis of predictors of grade retention in Luxembourgish secondary school. \textit{European Journal of Psychology of Education, 30}(1), 119--136. \url{https://doi.org/10.1007/s10212-014-0232-7}
+\bibitem[Mattison et al.(2018)]{mattison2018behavior} \color{reused} Mattison, A., Raffaele Mendez, L. M., Dedrick, R., Dickinson, S., Wingate, E., \& Hanks, C. (2018). Early elementary teacher ratings of behavior as predictors of grade retention: Race, gender, and socioeconomic status as potential moderators. \textit{Psychology in the Schools, 55}(10), 1171--1187. \url{https://doi.org/10.1002/pits.22192}
+\DIFaddbegin \bibitem[Ministerio de Educaci\'on y Formaci\'on Profesional(2022a)]{rd157} \DIFadd{Ministerio de Educaci\'on y Formaci\'on Profesional. (2022a). Real Decreto 157/2022, de 1 de marzo, por el que se establecen la ordenaci\'on y las ense\~nanzas m\'inimas de la Educaci\'on Primaria (Art. 15). }\textit{\DIFadd{Bolet\'in Oficial del Estado, 52}}\DIFadd{. }\url{https://www.boe.es/eli/es/rd/2022/03/01/157}
+\bibitem[Ministerio de Educaci\'on y Formaci\'on Profesional(2022b)]{rd217} \DIFadd{Ministerio de Educaci\'on y Formaci\'on Profesional. (2022b). Real Decreto 217/2022, de 29 de marzo, por el que se establece la ordenaci\'on y las ense\~nanzas m\'inimas de la Educaci\'on Secundaria Obligatoria (Art. 16). }\textit{\DIFadd{Bolet\'in Oficial del Estado, 76}}\DIFadd{. }\url{https://www.boe.es/eli/es/rd/2022/03/29/217}
+\DIFaddend \bibitem[Nakagawa et al.(2017)]{nakagawa} \color{reused} Nakagawa, S., Johnson, P. C. D., \& Schielzeth, H. (2017). The coefficient of determination $R^2$ and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded. \textit{Journal of the Royal Society Interface, 14}(134), Article 20170213. \url{https://doi.org/10.1098/rsif.2017.0213}
+\bibitem[OECD(2023)]{oecd} \color{reused} OECD. (2023). \textit{PISA 2022 results (Volume II): Learning during---and from---disruption}. OECD Publishing. \url{https://doi.org/10.1787/a97db61c-en}
+\bibitem[Pajares(1992)]{pajares} \color{reused} Pajares, M. F. (1992). Teachers' beliefs and educational research: Cleaning up a messy construct. \textit{Review of Educational Research, 62}(3), 307--332. \url{https://doi.org/10.3102/00346543062003307}
+\bibitem[Santos \& Monteiro(2024)]{santosmonteiro2024retention} \color{reused} Santos, N. N., \& Monteiro, V. (2024). Second grade retention: Beliefs, decision-making styles, and factors involved in the decision process. \textit{Psychology in the Schools, 61}(4), 1646--1666. \url{https://doi.org/10.1002/pits.23130}
+\bibitem[Terrier(2020)]{terrier} Terrier, C. (2020). Boys lag behind: How teachers' gender biases affect student achievement. \textit{Economics of Education Review, 77}, Article 101981. \url{https://doi.org/10.1016/j.econedurev.2020.101981}
+\bibitem[Tomchin \& Impara(1992)]{tomchin} \color{reused} Tomchin, E. M., \& Impara, J. C. (1992). Unraveling teachers' beliefs about grade retention. \textit{American Educational Research Journal, 29}(1), 199--223. \url{https://doi.org/10.3102/00028312029001199}
+\end{thebibliography}
+
+\clearpage\appendix\setstretch{1.05}
+
+\section{Sample, participation and questionnaire progression}\label{app:sample}
+Figure~\ref{fig:flow} starts with 4,037 records that reach the teaching-experience question or a later stage. The 905 entries with minimal initial engagement are set aside before this flow. Among the 4,037, 934 stop before recording any card decision. Of the 3,103 answering a card, including examples, 175 do not reach the end of the decision block; 31 of these also meet the screening exclusion. Among the 2,928 reaching the end, a further 348 meet that rule, giving 379 exclusions without double counting. Of the 2,580 remaining, 218 do not finish the subsequent survey and 2,362 finish. These figures track the last recorded questionnaire stage reached by each respondent.
+
+
+
+\begin{figure}[!htbp]
+\centering\begingroup\color{black}
+\includegraphics[width=.94\linewidth]{../../3. Output/paper_A/figures/sample_flow.png}
+\caption{\textcolor{black}{Questionnaire progression and analytical sample selection after excluding 905 minimally engaged entries. The recorded block-closing flag defines progress through the questionnaire; eight recovered responses define the main analysis sample. Screening is an analytical exclusion.}}\label{fig:flow}
+\endgroup\end{figure}
+
+
+
+
+Experimental responses are recovered from each respondent's assigned presentation sequence. Of 3,103 records reaching the cards, 379 fail the assigned favorable-example screen and 120 have no recoverable experimental decision. This leaves 2,604 records with at least one usable response. The main analysis retains the 2,520 with eight responses and excludes the other 84 partial records; the common covariate sample contains 2,164 teachers. Among teachers in the main sample, 2,210 have all selected belief items. Missing covariates can reflect item nonresponse as well as survey exit. Table~\ref{tab:common} compares the main decision results with those on the 2,164 common teachers.
+
+The implemented design covers 56 of the 64 possible six-attribute profiles. Table~\ref{tab:sets} describes the eight assigned sets. The reconstruction checks eight distinct assigned identifiers per valid sequence and retains responses stored in those assigned fields. When an assigned card shares a response field with that teacher's example, the adopted reconstruction retains its stored value once under the assumption that the recommendation is unchanged across presentations. There are 618 such observations in the main sample. The no-shared-field sensitivity removes these fields within the same cohort. Profile references pool identical six-attribute combinations across identifiers and exclude the focal teacher; the identifier-specific sensitivity retains the original codes separately. Table~\ref{tab:reconstruction} also compares the inclusion of partial records and omission of the favorable-example screen.
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Decision results in the main and complete-covariate samples}}\label{tab:common}
+\small
+\begin{tabular}{p{6.4cm}rr}
+\toprule
+Attribute / quantity & Main sample & Complete covariates \\
+\midrule
+Three or more failed subjects & \shortstack{54.93$^{***}$\\{\scriptsize (0.71)}} & \shortstack{54.86$^{***}$\\{\scriptsize (0.77)}} \\
+Low basic competences & \shortstack{27.19$^{***}$\\{\scriptsize (0.64)}} & \shortstack{27.31$^{***}$\\{\scriptsize (0.69)}} \\
+Frequent unjustified absence & \shortstack{6.81$^{***}$\\{\scriptsize (0.43)}} & \shortstack{6.73$^{***}$\\{\scriptsize (0.46)}} \\
+Serious disciplinary problems & \shortstack{4.80$^{***}$\\{\scriptsize (0.47)}} & \shortstack{4.73$^{***}$\\{\scriptsize (0.51)}} \\
+Male student & \shortstack{0.35\\{\scriptsize (0.47)}} & \shortstack{0.13\\{\scriptsize (0.51)}} \\
+Complex social background & \shortstack{-1.71$^{***}$\\{\scriptsize (0.45)}} & \shortstack{-1.60$^{***}$\\{\scriptsize (0.49)}} \\
+Teachers & 2,520 & 2,164 \\
+Decisions & 20,160 & 17,312 \\
+Repetition rate (\%) & 41.89 & 41.80 \\
+Same-profile disagreement (\%) & 25.06 & 25.05 \\
+\bottomrule
+\end{tabular}
+\tabnote{Attribute estimates use teacher fixed effects and teacher-clustered SE. Complete covariates restricts the same Main teachers to the common sample. Harshness and tercile membership retain Main-sample definitions. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Composition of the eight assigned sets}}\label{tab:sets}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Set & Male & Complex context & Failures & Low competences & Absence & Discipline \\
+\midrule
+1 & 4 & 4 & 3 & 4 & 4 & 4 \\
+2 & 4 & 4 & 3 & 4 & 4 & 4 \\
+3 & 4 & 4 & 3 & 4 & 4 & 4 \\
+4 & 4 & 4 & 3 & 4 & 4 & 4 \\
+5 & 4 & 4 & 5 & 4 & 2 & 3 \\
+6 & 4 & 4 & 5 & 4 & 2 & 3 \\
+7 & 4 & 4 & 5 & 4 & 2 & 3 \\
+8 & 4 & 4 & 5 & 4 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+\tabnote{Number of cards carrying each attribute among the eight assigned positions. Each set contains two cards of each gender-by-background combination. The implemented design covers 56 of the 64 possible six-attribute profiles.}
+
+\endgroup\end{table}
+
+
+
+The main allocation is similar when partial-task records are included, shared example fields are removed or references retain separate card identifiers (Table~\ref{tab:reconstruction}). The no-screen specification retains eight-card records before applying the favorable-example exclusion and shows a larger shift toward the harshness component.
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Reconstruction, screening and reference sensitivities}}\label{tab:reconstruction}
+\small
+\begin{tabular}{p{3.7cm}rrrrr}
+\toprule
+Quantity & Main & \shortstack{With\\partial} & \shortstack{No shared\\fields} & \shortstack{No\\screen} & By ID \\
+\midrule
+Teachers & 2520 & 2604 & 2520 & 2853 & 2520 \\
+Decisions & 20160 & 20467 & 19542 & 22824 & 20160 \\
+Harshness SD (pp) & 18.54 & 19.00 & 18.83 & 19.91 & 18.54 \\
+Harshness $R^2$ (\%) & 4.68 & 4.68 & 4.66 & 3.97 & 4.67 \\
+Student information & 47.92 & 47.93 & 46.95 & 44.65 & 47.94 \\
+\shortstack[l]{Professional /\\demographic} & 0.18 & 0.18 & 0.19 & 0.10 & 0.18 \\
+Beliefs & 0.18 & 0.18 & 0.18 & 0.24 & 0.18 \\
+Observed harshness & 12.78 & 12.78 & 13.23 & 14.69 & 12.77 \\
+Attribute sensitivities & 18.80 & 18.80 & 19.29 & 19.26 & 18.81 \\
+Residual & 20.13 & 20.12 & 20.15 & 21.06 & 20.12 \\
+\bottomrule
+\end{tabular}
+\tabnote{Main retains eight cards per teacher. With partial adds 84 records with fewer cards. No shared fields removes own-example/task shared fields within the Main cohort. No screen uses eight-card records before the favorable-example exclusion. By ID retains separate card identifiers in Main. References and harshness are rebuilt in each specification. Decomposition rows use each specification\textquotesingle s complete covariate sample.}
+
+\endgroup\end{table}
+
+
+
+
+
+\DIFdelbegin
+\begin{table}[!htbp]
+\centering\begingroup\color{reviewred}
+\caption*{\textcolor{reviewred}{\textbf{Original Table 9 --- removed or relocated.} Attribute coefficients in pooled and control contexts}}
+\small
+\begin{tabular}{p{6.4cm}rr}
+\toprule
+Attribute & Pooled & Control \\
+\midrule
+Three or more failed subjects & \shortstack{54.93$^{***}$\\{\scriptsize (0.71)}} & \shortstack{55.03$^{***}$\\{\scriptsize (2.27)}} \\
+Low basic competences & \shortstack{27.19$^{***}$\\{\scriptsize (0.64)}} & \shortstack{26.97$^{***}$\\{\scriptsize (1.96)}} \\
+Frequent unjustified absence & \shortstack{6.81$^{***}$\\{\scriptsize (0.43)}} & \shortstack{7.82$^{***}$\\{\scriptsize (1.41)}} \\
+Serious disciplinary problems & \shortstack{4.80$^{***}$\\{\scriptsize (0.47)}} & \shortstack{6.02$^{***}$\\{\scriptsize (1.50)}} \\
+Male student & \shortstack{0.35\\{\scriptsize (0.47)}} & \shortstack{1.62\\{\scriptsize (1.49)}} \\
+Complex social background & \shortstack{-1.71$^{***}$\\{\scriptsize (0.45)}} & \shortstack{0.11\\{\scriptsize (1.42)}} \\
+\bottomrule
+\end{tabular}
+\tabnote{Teacher fixed effects and teacher-clustered SE. Pooled: 20,160 decisions, 2,520 teachers; control: 2,088 decisions, 261 teachers. Each teacher has eight cards. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+\DIFdelend \DIFeditbegin
+\begin{table}[!htbp]
+\centering\begingroup\color{revieworange}
+\caption{\textcolor{revieworange}{Attribute coefficients across reconstruction, screening and context checks}}\label{tab:context}
+\small
+\begin{tabular}{p{5cm}rrrr}
+\toprule
+Attribute & Main & No shared & No screen & Control \\
+\midrule
+Three or more failed subjects & \shortstack{54.93$^{***}$\\{\scriptsize (0.71)}} & \shortstack{55.01$^{***}$\\{\scriptsize (0.71)}} & \shortstack{53.30$^{***}$\\{\scriptsize (0.69)}} & \shortstack{55.03$^{***}$\\{\scriptsize (2.27)}} \\
+Low basic competences & \shortstack{27.19$^{***}$\\{\scriptsize (0.64)}} & \shortstack{27.30$^{***}$\\{\scriptsize (0.64)}} & \shortstack{26.05$^{***}$\\{\scriptsize (0.60)}} & \shortstack{26.97$^{***}$\\{\scriptsize (1.96)}} \\
+Frequent unjustified absence & \shortstack{6.81$^{***}$\\{\scriptsize (0.43)}} & \shortstack{7.03$^{***}$\\{\scriptsize (0.44)}} & \shortstack{6.31$^{***}$\\{\scriptsize (0.42)}} & \shortstack{7.82$^{***}$\\{\scriptsize (1.41)}} \\
+Serious disciplinary problems & \shortstack{4.80$^{***}$\\{\scriptsize (0.47)}} & \shortstack{4.98$^{***}$\\{\scriptsize (0.48)}} & \shortstack{4.75$^{***}$\\{\scriptsize (0.45)}} & \shortstack{6.02$^{***}$\\{\scriptsize (1.50)}} \\
+Male student & \shortstack{0.35\\{\scriptsize (0.47)}} & \shortstack{0.44\\{\scriptsize (0.48)}} & \shortstack{0.32\\{\scriptsize (0.46)}} & \shortstack{1.62\\{\scriptsize (1.49)}} \\
+Complex social background & \shortstack{-1.71$^{***}$\\{\scriptsize (0.45)}} & \shortstack{-1.55$^{***}$\\{\scriptsize (0.46)}} & \shortstack{-1.55$^{***}$\\{\scriptsize (0.43)}} & \shortstack{0.11\\{\scriptsize (1.42)}} \\
+Teachers & 2,520 & 2,520 & 2,853 & 261 \\
+Decisions & 20,160 & 19,542 & 22,824 & 2,088 \\
+\bottomrule
+\end{tabular}
+\tabnote{Coefficients in percentage points, teacher fixed effects and teacher-clustered SE. No shared removes the 618 own-example/task shared fields within the Main cohort. No screen uses eight-card records before the favorable-example exclusion. Control retains eight-card control-context records. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+\DIFaddend
+
+
+
+\subsection{Within-task availability and time}
+Order fields recover eight distinct positions for 2,981 raw records, of which 2,622 pass the favorable-example screen. Figure~\ref{fig:progression} uses nonshared positions within these eligible sequences, excluding a field only when it coincides with that respondent's example. Position-specific denominators therefore differ slightly. The percentage answered falls from 99.02 at the first position to 96.19 at the eighth; median positive page-submit time falls from 16.17 to 10.29 seconds. A teacher- and profile-adjusted regression also shows faster responses as the task progresses.
+
+
+
+\begin{figure}[!htbp]
+\centering\begingroup\color{black}
+\includegraphics[width=.94\linewidth]{../../3. Output/paper_A/figures/task_progression.png}
+\caption{\textcolor{black}{Recorded progression through nonshared experimental positions in screened-in sequences. Panel A shows the percentage of cards answered; panel B shows the median and interquartile range of positive page-submit times.}}\label{fig:progression}
+\endgroup\end{figure}
+
+
+
+
+Faster responses can reflect familiarization, reduced deliberation or fatigue; these timing fields do not distinguish the explanations. They record page submission rather than uninterrupted active reading.
+
+\subsection{Comparison with regional teacher composition}
+Figure~\ref{fig:population} compares univariate distributions with regional teaching statistics for 2023/24. Relative to that population, the decision sample contains more public-school teachers (93.0 versus 86.1 percent) and fewer women among classifiable responses (67.8 versus 70.8 percent). The figure also displays age, province and educational stage; provinces are anonymized. Complete cases closely resemble the full decision sample on these margins.
+
+
+
+\begin{figure}[!htbp]
+\centering\begingroup\color{black}
+\includegraphics[width=.94\linewidth]{../../3. Output/paper_A/figures/population_grid.png}
+\caption{\textcolor{black}{Univariate distributions in the regional population, the eight-card decision sample and the complete-covariate sample. Denominators follow the legend order. Percentages use classifiable observations; scales vary by panel. Private includes publicly funded private schools.}}\label{fig:population}
+\endgroup\end{figure}
+
+
+
+
+The reference workbook covers 2023/24, preceding the spring 2025 survey. Province is derived from the declared school postal code, without IP-based imputation. Panel denominators exclude unclassified responses and are printed in the figure. The approximate stage comparison groups infant/primary and secondary teaching, excluding 855 reference records in mixed, special and other categories. Its source sheet totals 35,493 teachers, compared with 35,497 in the other sheets. These coverage differences are retained explicitly.
+
+
+\section{Supporting comparisons and alternative definitions of harshness}\label{app:harshness}
+\DIFdelbegin \DIFdel{To compare the four academic categories with the same composition in the other attributes, we give }\DIFdelend \DIFeditbegin \DIFadd{Table~\ref{tab:academic} reports the observed-composition academic comparison, corresponding to all 20,160 decisions. The common-support comparison in the main text (Table~\ref{tab:standardized}) instead gives }\DIFaddend gender, social background, absence and discipline identical weights in each \DIFaddbegin \DIFadd{academic }\DIFaddend category. Twelve combinations of those attributes have all four academic versions, giving 48 profiles and 17,636 decisions from the main sample. Each combination receives weight $1/12$ in every category. The supported profiles exclude the combination of absence and disciplinary problems. We calculate disagreement within each full profile before applying the common weights. Table~\DIFdelbegin \DIFdel{10 reports the resulting rates and disagreement; Table~11 reports three prespecified }\DIFdelend \DIFeditbegin \DIFadd{\ref{tab:standardcontrasts} reports the three previously specified }\DIFaddend contrasts. Teacher resampling (1,999 draws) keeps each teacher's cards together, and simultaneous bands use the maximum standardized bootstrap deviation across the three contrasts.
+
+
+\DIFdelbegin
+\begin{table}[!htbp]
+\centering\begingroup\color{reviewred}
+\caption*{\textcolor{reviewred}{\textbf{Original Table 10 --- removed or relocated.} Academic comparisons with identical other-attribute composition}}
+\small
+\begin{tabular}{p{7cm}rr}
+\toprule
+Failed subjects / competences & Repeat (\%) & Disagree (\%) \\
+\midrule
+Fewer than three / adequate & 2.34 (0.25) & 4.54 (0.48) \\
+Fewer than three / low & 23.77 (0.75) & 35.60 (0.77) \\
+Three or more / adequate & 51.66 (0.98) & 49.09 (0.23) \\
+Three or more / low & 85.13 (0.74) & 25.17 (1.01) \\
+\bottomrule
+\end{tabular}
+\tabnote{Uniform weights on the same twelve combinations of gender, background, absence and discipline in all four academic categories: 48 profiles, 17,636 decisions from the Main cohort of 2,520 teachers. Teacher-bootstrap SE in parentheses (1,999 draws).}
+
+\endgroup\end{table}
+
+\DIFdelend \DIFeditbegin
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Academic profiles and disagreement on the same six-attribute profile}}\label{tab:academic}
+\small
+\begin{tabular}{p{7.2cm}rrr}
+\toprule
+Failed subjects / competences & Repeat (\%) & SE & Disagree (\%) \\
+\midrule
+Fewer than three / adequate competence & 2.82 & 0.23 & 5.41 \\
+Fewer than three / low competence & 23.77 & 0.78 & 35.60 \\
+Three or more / adequate competence & 51.67 & 0.97 & 49.09 \\
+Three or more / low competence & 86.00 & 0.60 & 23.99 \\
+\bottomrule
+\end{tabular}
+\tabnote{Observed category repetition rates with teacher-clustered SE. Disagreement is calculated between distinct teachers within each six-attribute profile, then averaged by response frequency within the category. Other attributes retain their observed category distributions. 2,520 teachers and 20,160 decisions.}
+
+\endgroup\end{table}
+
+\DIFaddend
+
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Prespecified contrasts over common academic support}}\label{tab:standardcontrasts}
+\small
+\begin{tabular}{p{8.5cm}rr}
+\toprule
+Contrast & Estimate (pp) & Bootstrap SE \\
+\midrule
+Rate: failures with adequate versus few failures with low competences & 27.89 & 1.21 \\
+Disagreement: same contrast & 13.49 & 0.82 \\
+Rate complementarity (difference of differences) & 12.04 & 1.23 \\
+\bottomrule
+\end{tabular}
+\tabnote{The three prespecified contrasts are jointly positive under approximate 95\% simultaneous bootstrap bands based on the maximum standardized deviation. Calculations use the same common support and 1,999 teacher draws as Table~\ref{tab:standardized}.}
+
+\endgroup\end{table}
+
+
+
+\FloatBarrier
+
+The alternative harshness definitions summarize raw repetition, profile-adjusted recommendations and residuals from pooled logit specifications. Table~\ref{tab:alternatives} compares their associations with the same observed teacher information.
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Characterization under four definitions of harshness}}\label{tab:alternatives}
+\small
+\begin{tabular}{p{5.6cm}rrrr}
+\toprule
+Characteristic & $H^a$ & $H^b$ & $H^c$ & $H^d$ \\
+\midrule
+Constant & \shortstack{43.68$^{***}$\\{\scriptsize (4.77)}} & \shortstack{5.17\\{\scriptsize (4.66)}} & \shortstack{4.90\\{\scriptsize (4.64)}} & \shortstack{6.87\\{\scriptsize (4.64)}} \\
+Secondary stage & \shortstack{3.60$^{***}$\\{\scriptsize (0.95)}} & \shortstack{3.43$^{***}$\\{\scriptsize (0.90)}} & \shortstack{3.37$^{***}$\\{\scriptsize (0.90)}} & \shortstack{0.10\\{\scriptsize (0.90)}} \\
+Experience (years) & \shortstack{-0.01\\{\scriptsize (0.08)}} & \shortstack{0.01\\{\scriptsize (0.08)}} & \shortstack{0.01\\{\scriptsize (0.08)}} & \shortstack{0.00\\{\scriptsize (0.08)}} \\
+Female teacher & \shortstack{0.03\\{\scriptsize (0.90)}} & \shortstack{-0.06\\{\scriptsize (0.86)}} & \shortstack{-0.08\\{\scriptsize (0.86)}} & \shortstack{-0.05\\{\scriptsize (0.86)}} \\
+Age (years) & \shortstack{-0.24$^{**}$\\{\scriptsize (0.08)}} & \shortstack{-0.27$^{***}$\\{\scriptsize (0.08)}} & \shortstack{-0.27$^{***}$\\{\scriptsize (0.08)}} & \shortstack{-0.27$^{***}$\\{\scriptsize (0.08)}} \\
+Public school & \shortstack{-0.28\\{\scriptsize (1.60)}} & \shortstack{-0.37\\{\scriptsize (1.49)}} & \shortstack{-0.39\\{\scriptsize (1.49)}} & \shortstack{-0.79\\{\scriptsize (1.48)}} \\
+Reported permanent public appointment & \shortstack{0.09\\{\scriptsize (1.17)}} & \shortstack{0.41\\{\scriptsize (1.11)}} & \shortstack{0.43\\{\scriptsize (1.11)}} & \shortstack{0.43\\{\scriptsize (1.11)}} \\
+Teaching groups & \shortstack{0.05\\{\scriptsize (0.15)}} & \shortstack{0.01\\{\scriptsize (0.14)}} & \shortstack{0.02\\{\scriptsize (0.14)}} & \shortstack{0.02\\{\scriptsize (0.14)}} \\
+Perceived teacher impact (0--10) & \shortstack{0.13\\{\scriptsize (0.28)}} & \shortstack{-0.03\\{\scriptsize (0.27)}} & \shortstack{-0.05\\{\scriptsize (0.27)}} & \shortstack{-0.05\\{\scriptsize (0.27)}} \\
+Empathy (1--5) & \shortstack{-0.18\\{\scriptsize (0.71)}} & \shortstack{-0.09\\{\scriptsize (0.71)}} & \shortstack{-0.06\\{\scriptsize (0.70)}} & \shortstack{-0.06\\{\scriptsize (0.70)}} \\
+Effort attribution (1--10) & \shortstack{0.52$^{*}$\\{\scriptsize (0.23)}} & \shortstack{0.39\\{\scriptsize (0.22)}} & \shortstack{0.40\\{\scriptsize (0.22)}} & \shortstack{0.40\\{\scriptsize (0.22)}} \\
+Excess resources for repeaters (0--10) & \shortstack{0.91$^{***}$\\{\scriptsize (0.15)}} & \shortstack{0.88$^{***}$\\{\scriptsize (0.15)}} & \shortstack{0.89$^{***}$\\{\scriptsize (0.15)}} & \shortstack{0.89$^{***}$\\{\scriptsize (0.15)}} \\
+Teachers & 2164 & 2164 & 2164 & 2164 \\
+$R^2$ (\%) & 4.49 & 4.68 & 4.72 & 3.77 \\
+\bottomrule
+\end{tabular}
+\tabnote{Outcomes are in percentage points: $H^a$, raw repetition rate; $H^b$, same-profile reference; $H^c$, pooled-logit residual; $H^d$, logit residual additionally adjusted for stage and ownership. Same complete covariate cases and HC3 SE in all columns. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. SE in parentheses.}
+
+\endgroup\end{table}
+
+
+
+
+\DIFaddbegin \subsection{\DIFadd{Exploratory differences in academic contrasts}}
+\DIFadd{The complementary analysis compares the two conflicting academic profiles across teaching stage, experience and agreement about excess resources for repeaters. Table~\ref{tab:moderation} reports the relative contrast from teacher- and profile-fixed-effect models on the same 2,164 complete-case teachers. The contrast remains larger among secondary teachers after joint adjustment with age. The separate experience association attenuates to 0.22 points (SE 2.18) in that sensitivity, while the resource contrast is 4.60 points (SE 1.23). These comparisons describe group differences on the probability scale; teaching stage also distinguishes the educational setting teachers bring to the task.
+}
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{reviewgreen}
+\caption{\textcolor{reviewgreen}{Teacher characteristics and the contrast between conflicting academic profiles}}\label{tab:moderation}
+\small
+\begin{tabular}{p{7.1cm}rr}
+\toprule
+Teacher characteristic & Separate & Joint + age \\
+\midrule
+Secondary rather than primary & \shortstack{18.73$^{***}$\\{\scriptsize (2.50)}} & \shortstack{17.89$^{***}$\\{\scriptsize (2.67)}} \\
+Experience: +9.69 years (one SD) & \shortstack{-7.18$^{***}$\\{\scriptsize (1.24)}} & \shortstack{0.22\\{\scriptsize (2.18)}} \\
+Excess-resource agreement: +2.88 points (one SD) & \shortstack{6.07$^{***}$\\{\scriptsize (1.24)}} & \shortstack{4.60$^{***}$\\{\scriptsize (1.23)}} \\
+Teachers & 2,164 & 2,164 \\
+Decisions & 17,312 & 17,312 \\
+\bottomrule
+\end{tabular}
+\tabnote{Outcome: recommendation to repeat. Entries show the change, in percentage points, in the contrast between three or more failures with adequate competences and fewer than three failures with low competences. Teacher and full-profile fixed effects; teacher-clustered SE in parentheses. Each moderator interacts with failures, low competences and their product. Separate models form the main exploratory comparison; the joint sensitivity includes all three moderators and age interactions. Holm correction covers six contrasts in each family: the three relative contrasts and three joint three-term tests. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. Resource agreement was measured after the decisions.}
+
+\endgroup\end{table}
+
+
+
+
+
+\DIFaddend \section{Decomposition and held-out-card checks}\label{app:prediction}
+\DIFaddbegin \subsection{\DIFadd{Model and variance allocation}}
+\DIFadd{We estimate a linear mixed model on the 17,312 decisions of the 2,164 complete-case teachers:
+}
+
+
+
+\begin{equation}
+Y_{ij}=\alpha+f(x_i)+z_j'\gamma+a_j'\delta+\rho H^b_j+
+\widetilde{x}_i'b_j+\varepsilon_{ij},
+\label{eq:decomposition}
+\end{equation}
+
+
+
+
+\DIFadd{where $f(x_i)$ contains the six student attributes and all 15 pairwise interactions, $z_j$ contains professional and demographic characteristics, and $a_j$ contains reported beliefs. Harshness $H^b_j$ describes the teacher's overall relative severity. The six elements of $b_j$ allow the response to each attribute to differ across teachers: for example, two teachers with the same overall harshness may give different additional weight to absenteeism. The centered attributes $\widetilde{x}_i$ measure deviations from their means in the complete-case decisions.
+}
+
+
+
+
+
+The main specification estimates a separate variance for each attribute sensitivity, with their covariances set to zero. Appendix~\ref{app:prediction} checks how the allocation changes when correlations are allowed within three attribute pairs or among all six attributes. These alternatives fit the data better and reach a covariance boundary, but give similar aggregate shares. The appendix explains the estimates and their numerical checks.
+
+
+
+
+
+
+\DIFadd{For the allocation, let $\widehat m_{ij}$ be the fitted fixed part of Equation~\ref{eq:decomposition}. We define total model-implied variance as
+}
+
+
+
+\begin{equation}
+T=\operatorname{Var}(\widehat m_{ij})+
+\frac{1}{N}\sum_{ij}\widetilde{x}_i'\widehat\Sigma\widetilde{x}_i+
+\widehat\sigma^2.
+\label{eq:variance_total}
+\end{equation}
+
+
+
+
+\DIFadd{The total contains three parts. The first measures variation in the fitted fixed part of the model. The second measures the joint contribution of attribute sensitivities across the observed profiles; in the diagonal specification, it adds each slope variance multiplied by the mean square of its centered predictor. The third captures the remaining decision-level variation. This calculation accounts for how the student attributes vary in the observed design when measuring the contribution of the sensitivities \mbox{%DIFAUXCMD
+\citep{nakagawa}}\hskip0pt%DIFAUXCMD
+.
+}
+
+
+
+
+
+Student attributes, professional characteristics, beliefs and harshness share information, so a block's additional contribution can depend on which blocks enter first. We use a Shapley allocation to average over these possible orders \citep{groemping}. For each subset of the four blocks, we project the same full-model predictor onto that subset and measure the variance of the projection. A block receives its average increment across all 24 possible orders. The calculation therefore allocates the variation in one fitted predictor, keeping the estimated full model fixed throughout. Dividing these four contributions, the joint sensitivity variance and the residual variance by $T$ gives six shares that sum to 100 percent. Each decision receives equal weight.
+
+
+
+
+
+
+\DIFadd{This allocation describes the structure of the observed recommendations, combining measured information with harshness extracted from those decisions. Restricted maximum likelihood estimates the variance components. Teacher bootstrap samples rebuild the same-profile references and harshness before refitting the full model and allocation. The following subsection reports computational details and diagnostics.
+}\DIFaddend \subsection{Sensitivity structure and estimation}
+The decomposition separates overall harshness from differences in teachers' responses to individual attributes. A sensitivity variance measures how much teachers differ in the response to one attribute; a covariance measures whether teachers with a stronger response to one attribute tend also to respond more strongly, or less strongly, to another. The diagonal model estimates six sensitivity variances and treats their covariances as zero. The three-pair model adds covariances for gender--background, failures--competences and absence--discipline. The unrestricted model estimates all fifteen pairwise covariances, giving 21 parameters for this part of the model.
+
+We compare the three specifications using the same 17,312 decisions, fixed predictors and 2,164 teachers, with harshness referenced to the main sample. The fixed design has 34 full-rank columns, and the covariance design distinguishes each proposed component from the residual variance. We also fit each specification with two optimizers to check that the results agree; their objectives and allocations are closely matched.
+
+The diagonal estimate is interior, with a small scaled gradient and a positive-definite Hessian. Allowing correlations gives lower REML AIC, indicating better working-model fit, but the estimates reach a covariance boundary. This means that some combination of sensitivities has estimated variance close to zero. We retain the diagonal as the simple primary approximation under the adopted selection rule and compare its allocations with those of the more flexible models. Table~\ref{tab:covariance} shows that every aggregate share differs by less than one percentage point across the three specifications.
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Covariance structures and model-implied variance allocation}}\label{tab:covariance}
+\small
+\begin{tabular}{p{4.9cm}rrr}
+\toprule
+Component & Diagonal & Three pairs & Unrestricted \\
+\midrule
+Student information & 47.92 & 48.63 & 48.53 \\
+\shortstack[l]{Professional /\\demographic} & 0.18 & 0.17 & 0.18 \\
+Beliefs & 0.18 & 0.18 & 0.18 \\
+Observed harshness & 12.78 & 12.73 & 12.86 \\
+Attribute sensitivities & 18.80 & 18.28 & 18.75 \\
+Residual & 20.13 & 20.00 & 19.50 \\
+Covariance parameters & 6 & 9 & 21 \\
+Boundary estimate & No & Yes & Yes \\
+REML AIC & 5790.02 & 5069.19 & 4993.14 \\
+\bottomrule
+\end{tabular}
+\tabnote{Same 2,164 teachers, 17,312 decisions and fixed design in all columns. Shares are percentages of model-implied variance. Both optimizers agree closely. Lower AIC indicates better working-model fit; correlated alternatives reach a covariance boundary. The diagonal structure is the primary interior approximation.}
+
+\endgroup\end{table}
+
+
+
+
+For uncertainty, we resample the 2,520 teachers in the main sample, keeping each teacher's eight cards together and assigning sampled copies separate cluster identifiers. Profile references and harshness are rebuilt in the complete resampled population before selecting records with complete covariates. Attribute centering and the Shapley projections are recalculated in each replicate. The diagonal structure is held fixed, and the SE of each share is its dispersion across 199 resamples. Each fit checks the optimizer status, scaled gradient and Hessian, with a second optimizer used when needed. All 199 fits passed these numerical checks; 13 had a boundary variance estimate and were retained. These SE describe sampling dispersion conditional on the chosen model and reconstruction.
+
+The linear model represents variation on the response scale. Approximately 29.3 percent of its conditional fitted values fall outside $[0,1]$, so individual probability forecasts are evaluated separately using the logistic models below. Harshness enters with a coefficient of approximately 0.965. Because this regressor is constructed from the responses, the allocation uses the model-implied denominator in Equation~\ref{eq:variance_total}.
+
+\subsection{Prediction algorithm and uncertainty}
+The primary prediction exercise uses the 2,520 teachers in the main sample and five external folds assigned by teacher. Within teacher, four cards form a randomly selected history and four are reserved for evaluation. For each external fold, the reference probability for profile $x$ is $(r_x+1)/(n_x+2)$ using training teachers. References used for a training teacher exclude that teacher's own responses. The history summary is the average of $Y_{jx}-p_{x,-j}^{\mathrm{train}}$ over the four history cards.
+
+Two logistic calibrations use the profile log-odds as an offset and the same ten treatment-cell, card-set and educational-stage controls. The second adds history. Parameters are fitted to the reserved-card subset of training teachers, and performance is evaluated on reserved cards of teachers in the external fold. For these external teachers, their history affects only their own history summary. Brier and log losses are first averaged within teacher and then equally across teachers. In the matched extension, both calibrations also include experience, teacher gender, age, ownership, permanent public appointment, teaching groups, perceived impact, empathy, effort attribution and resource agreement, using the same 2,164 complete teachers. Educational stage enters once. Continuous covariates are centered and scaled within the training fold in each fit.
+
+The paired teacher bootstrap uses 399 complete reestimations of references, histories and calibrations. Copies retain the original teacher's fold, and all copies of the focal teacher are excluded when constructing that teacher's training references. Uncertainty is conditional on the fixed folds and history partition. Twenty prespecified random partitions assess sensitivity to which cards enter history; the primary Brier reduction ranges from 0.01404 to 0.01613. The ordered check uses the first four cards to anticipate the last four within the same survey encounter. Table~\ref{tab:prediction} includes the no-screen sensitivity and the no-shared-field sensitivity, the latter retaining teachers with at least four nonshared responses and splitting $\lfloor n_j/2\rfloor$ into history. These restrictions change the population or history length. The matched comparison retains its own common cohort and identical splits for its two predictors.
+\enlargethispage{\baselineskip}
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{black}
+\caption{\textcolor{black}{Held-out-card prediction and sensitivity comparisons}}\label{tab:prediction}
+\small
+\begin{tabular}{p{4.3cm}rrrrr}
+\toprule
+Comparison & Teachers & \shortstack{Brier\\baseline} & \shortstack{Brier\\+ history} & \shortstack{Brier\\reduction} & \shortstack{Log-loss\\reduction} \\
+\midrule
+Four random / four reserved & 2520 & 0.12514 & 0.10950 & \shortstack{0.01565\\{\scriptsize (0.00141)}} & \shortstack{0.04092\\{\scriptsize (0.00372)}} \\
+First four / last four & 2520 & 0.11863 & 0.10589 & \shortstack{0.01273\\{\scriptsize (0.00124)}} & \shortstack{0.03533\\{\scriptsize (0.00334)}} \\
+No shared fields & 2557 & 0.12785 & 0.11524 & \shortstack{0.01261\\{\scriptsize (0.00126)}} & \shortstack{0.03536\\{\scriptsize (0.00332)}} \\
+No favorable-example screen & 2853 & 0.13439 & 0.11659 & \shortstack{0.01780\\{\scriptsize (0.00137)}} & \shortstack{0.04869\\{\scriptsize (0.00374)}} \\
+Full observed teacher information & 2164 & 0.12356 & 0.10946 & \shortstack{0.01409\\{\scriptsize (0.00137)}} & \shortstack{0.03830\\{\scriptsize (0.00364)}} \\
+\bottomrule
+\end{tabular}
+\tabnote{Paired five-fold teacher-level validation. Both predictors include the same profile-frequency offset and treatment/set/stage controls; the last row additionally includes all observed teacher covariates in both predictors. History uses four cards in complete-eight rows; no shared fields uses floor(n/2) histories among records with at least four nonshared responses. Teacher-bootstrap SE for reductions in parentheses, 399 full pipeline refits; folds and partitions held fixed.}
+
+\endgroup\end{table}
+
+\DIFaddbegin
+
+
+
+\subsection{\DIFadd{Academic patterns within the four-card history}}
+\DIFadd{The complementary check asks whether which academic profiles generated the history responses adds information beyond the teacher's general severity. For failures and low competences separately, we calculate the covariance between the history-centered attribute and the deviation from the external profile reference across the four history cards. The summary is zero when that attribute is constant within the history. Failures vary in 2,347 histories, competences in 2,448 and both in 2,275.
+}
+
+\DIFadd{The first comparator allows general harshness to enter as a three-degree-of-freedom natural spline interacted with the four academic categories. The second uses the number of repetition recommendations in the history (zero to four), also interacted with those categories. Both include the composition of the history and moments of its reference profile log-odds. The augmented predictor adds the two covariance summaries and their respective interactions with the target attribute. References and calibration use external training teachers, with all copies of the focal training teacher excluded from its profile references.
+}
+
+
+
+
+\begin{table}[!htbp]
+\centering\begingroup\color{reviewgreen}
+\caption{\textcolor{reviewgreen}{Additional predictive information in academic response patterns}}\label{tab:academicprediction}
+\small
+\begin{tabular}{p{5.4cm}rrr}
+\toprule
+General-history comparator & Brier & + pattern & Reduction \\
+\midrule
+Flexible harshness by academic category & 0.10690 & 0.10155 & \shortstack{0.00536\\{\scriptsize (0.00073)}} \\
+History count by academic category & 0.10717 & 0.10229 & \shortstack{0.00488\\{\scriptsize (0.00074)}} \\
+Teachers & \multicolumn{3}{c}{2,520} \\
+\bottomrule
+\end{tabular}
+\tabnote{Five external teacher folds, four history and four reserved cards, with the same primary partition as Table~\ref{tab:prediction}. Both predictors in each pair include the same profile-frequency offset, assignment/set/stage controls, history composition and reference-risk moments. The pattern adds history covariances for failures and low competences and their corresponding target-attribute interactions. Lower Brier indicates better probability predictions. SE for the paired reductions use 399 full-pipeline teacher-bootstrap fits, conditional on the folds and partition.}
+
+\endgroup\end{table}
+
+
+
+
+
+\DIFadd{Adding the academic pattern reduces Brier loss by 5.0 percent relative to the flexible-harshness comparator and by 4.6 percent relative to the count comparator (Table~\ref{tab:academicprediction}). The corresponding absolute gains are 0.00536 (bootstrap SE 0.00073) and 0.00488 (SE 0.00074); both also improve log loss. Gains remain positive across twenty random partitions and in the first-four/last-four comparison. Including teaching-stage interactions with the academic category in both predictors leaves gains of 0.00505 and 0.00454 in the primary split. This latter sensitivity was added after examining the primary results. All 399 bootstrap fits have full rank and pass the convergence checks. The gains concern information in the observed response configuration under these comparators; a general-threshold model using the full vector of history risks could provide another representation of those patterns.
+}\DIFaddend
+
+\end{document}
