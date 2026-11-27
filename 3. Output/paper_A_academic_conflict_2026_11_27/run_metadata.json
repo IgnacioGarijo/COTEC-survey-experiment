@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "coordinator": "Parent assistant; exact runtime model not exposed in tool metadata",
+  "independent_reviewer": {
+    "task": "/root/academic_conflict_review",
+    "requested_model": "gpt-6.2-sol",
+    "requested_reasoning_effort": "high",
+    "runtime_observation": "native agent acknowledged constraints; code, aggregate and final-report review"
+  },
+  "html_links_checked": 16,
+  "embedded_figures_checked": 3,
+  "official_files_written": false,
+  "official_worktree_sha256": {
+    "4. Latex\\paper_A\\paper_A_content.tex": "f86e25ca6e8a554d722df5806fcd4c5af1e7e13fedc28016753c140c4a1561a0",
+    "4. Latex\\paper_A\\paper_A_teacher_decisions.tex": "da27d335f73f499294f28cab5b7456b2d87baf4bec5c8ff6aa2ee2b6daab1be4",
+    "4. Latex\\paper_A\\paper_A_teacher_decisions.pdf": "131609d47e5246564849ad146be0ae58dbb7f3a50387e880a5b0aa74277133d5"
+  },
+  "validation": "399 full-pipeline teacher bootstrap draws; 20 partitions; ordered split; target-flip audit; independent review"
+}

@@ -1,0 +1,24 @@
+R version 4.4.0 (2024-04-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Europe/Madrid
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] jsonlite_1.8.8 fixest_0.14.2 
+
+loaded via a namespace (and not attached):
+ [1] Formula_1.2-5       numDeriv_2016.8-1.1 lattice_0.22-6      stringmagic_1.2.0   estimability_1.5.1  emmeans_2.0.1       zoo_1.8-15         
+ [8] mvtnorm_1.3-3       cli_3.6.5           dreamerr_1.5.0      xtable_1.8-4        grid_4.4.0          sandwich_3.1-1      compiler_4.4.0     
+[15] tools_4.4.0         nlme_3.1-164        Rcpp_1.0.12         rlang_1.1.7        

@@ -1,0 +1,33 @@
+# Revisión metodológica independiente
+
+He revisado el plan, la implementación en R, las tablas agregadas y los diagnósticos. Los contrastes principales ejecutados corresponden al plan del 27 de noviembre de 2026. La revisión queda cerrada sin objeciones bloqueantes. Los resultados tienen carácter exploratorio y se refieren a las recomendaciones de la encuesta bajo la reconstrucción B.
+
+## Perfiles comparables y desacuerdo
+
+Los 112 recuentos de perfil por etapa reúnen 20.160 decisiones. En soporte común, 96 recuentos reúnen 17.636 decisiones de 2.520 docentes sobre 48 perfiles. He reconstruido a partir de esos agregados las cuatro tasas y los cuatro desacuerdos estandarizados y comprobado su coincidencia con la tabla principal a nueve decimales. El programa coteja los ocho puntos con la estandarización de los resultados previos del proyecto.
+
+El desacuerdo medio es del 42,34 % en los perfiles discordantes y del 14,86 % en los concordantes. La diferencia es de 27,49 puntos porcentuales, con IC percentil del 95 % de 25,96 a 28,73. Entre los dos perfiles discordantes, la diferencia es de 13,49 puntos, de 11,80 a 15,07. Los dos contrastes se ajustan por Holm. El cero que figura en el p numérico del primer contraste se debe al infradesbordamiento de la aproximación normal y puede comunicarse como p ajustado menor que 0,001. El índice es una función exacta de la frecuencia de recomendación de cada perfil y el tamaño de su muestra. Su valor sustantivo reside en localizar la división de las respuestas.
+
+## Moderación por características docentes
+
+El contraste de suspensos frente a competencias corresponde a la diferencia entre las moderaciones de los perfiles `10` y `01`. Los modelos incluyen efectos fijos de docente y de perfil completo, covarianza agrupada por docente y seis pruebas primarias ajustadas por Holm. Las diferencias entre modelos separados y conjuntos se estiman sobre los mismos 2.164 docentes y 17.312 decisiones.
+
+La asociación con la etapa es el resultado principal de este bloque. El contraste académico es 18,73 puntos mayor en secundaria que en primaria, con IC nominal del 95 % de 13,83 a 23,62. Al añadir recursos, experiencia y edad, la diferencia es 17,89 puntos. Los modelos de soporte común, de campos exclusivos y de los 2.520 docentes mantienen la dirección y un tamaño comparable. En la estandarización de la muestra principal, el 44,36 % de primaria y el 59,19 % de secundaria recomiendan repetir para `10`. Para `01` las tasas son 24,49 % y 22,96 %. Este contraste caracteriza el uso de la información académica según la etapa en la escala de probabilidad. La magnitud de las diferencias también depende del tramo de esa escala en que operan los umbrales de decisión.
+
+La asociación relativa con la experiencia pasa de −7,18 puntos por desviación estándar en el modelo separado a 0,22 al incluir la edad entre las interacciones. La asociación con el acuerdo sobre recursos es de 4,60 puntos por desviación estándar en ese ajuste conjunto, con IC nominal del 95 % de 2,19 a 7,01. El ítem de recursos se recoge después de las decisiones. Su interpretación es asociativa y se refiere a la muestra con covariables completas.
+
+## Predicción de tarjetas reservadas
+
+Las referencias y calibraciones se construyen con docentes fuera del grupo de evaluación. Para las referencias de entrenamiento se excluyen todas las copias de la respuesta del docente focal. Los modelos usan cuatro tarjetas de historial y cuatro de evaluación y reproducen exactamente las pérdidas de los dos modelos previos. La inversión de 2.016 respuestas reservadas de un grupo externo deja invariantes sus predicciones. Los historiales presentan variación en suspensos para 2.347 docentes, en competencias para 2.448 y en ambos indicadores para 2.275.
+
+Los patrones de qué tarjetas generaron desviaciones reducen el Brier global en 0,00536 sobre el historial general flexible, con IC percentil nominal del 95 % de 0,00384 a 0,00665. La ganancia en tarjetas discordantes es 0,01074, de 0,00729 a 0,01401. Al usar el total de retenciones como factor en el comparador, las mejoras respectivas son 0,00488 y 0,00994. Las cuatro comparaciones también mejoran la pérdida logarítmica. Las 399 réplicas del remuestreo docente completaron los reajustes con rango completo y cero avisos ajenos a los pesos fraccionales. Sus intervalos mantienen fijas las particiones de docentes y tarjetas. Los 20 repartos aleatorios y la comparación ordenada conservan el signo favorable. La pérdida discordante pondera por tarjeta objetivo discordante, mientras que para el conjunto de objetivos todos los docentes aportan cuatro tarjetas.
+
+La comprobación complementaria decidida después de las estimaciones principales añadió las interacciones de etapa con los indicadores académicos a ambos modelos de cada comparación. Las mejoras puntuales persisten en los repartos aleatorio y ordenado. El contraste principal incorpora conjuntamente dos covarianzas del historial y sus interacciones con atributos objetivo. La contribución aislada de las interacciones queda sin descomponer. El ajuste por composición y momentos de riesgo resume los historiales, por lo que las ganancias tienen como referencia las calibraciones evaluadas. El resultado sustenta información predictiva incremental sobre qué tarjetas retuvo el docente dentro de la misma encuesta. Las ponderaciones latentes individuales y la estabilidad entre ocasiones quedan fuera de lo que identifican los datos.
+
+## Implicación para Paper A
+
+La moderación por etapa da contenido a la diferencia entre los dos perfiles académicamente discordantes. La validación aporta evidencia adicional sobre los patrones de respuestas anteriores que ayudan a anticipar otras recomendaciones, más allá del resumen general de dureza en los comparadores examinados. Las dos piezas justifican considerar una ampliación exploratoria si el autor decide revisar el artículo. El contraste de desacuerdo sirve de contexto descriptivo a esas dos piezas.
+
+## Cotejo del informe final
+
+Las cifras de `informe.html` concuerdan con los agregados. Para los comparadores de severidad flexible y recuento flexible, las reducciones relativas de Brier son 5,01 % y 4,55 % en el conjunto de tarjetas, y 5,58 % y 5,16 % en las discordantes. Los intervalos de ganancia absoluta, las pérdidas logarítmicas y los rangos de particiones coinciden con sus tablas. El informe identifica el ajuste predictivo por etapa como comprobación posterior al plan y limita la interpretación a las calibraciones examinadas y a la misma encuesta. La recomendación editorial se corresponde con ese alcance. Las tres figuras están incrustadas y los once enlaces relativos a archivos se resuelven.

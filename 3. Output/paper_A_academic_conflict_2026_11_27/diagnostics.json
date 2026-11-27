@@ -1,0 +1,16 @@
+{
+  "status": "executed",
+  "main_teachers": 2520,
+  "main_decisions": 20160,
+  "common_teachers": 2164,
+  "common_decisions": 17312,
+  "support_profiles": 48,
+  "support_configurations": 12,
+  "support_decisions": 17636,
+  "existing_standardization_max_error": 4.4409e-16,
+  "standardization_draws": 1999,
+  "cluster": "teacher",
+  "primary_moderation_family": "six tests: three direct contrasts and three omnibus Wald",
+  "input_md5": "c6a7820e958d904b5b7d6d4a41733e15",
+  "code_md5": "e97bc104e319be91ed789587ac7694e7"
+}

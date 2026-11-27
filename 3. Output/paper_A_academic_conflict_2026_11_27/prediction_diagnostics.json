@@ -1,0 +1,22 @@
+{
+  "teachers": 2520,
+  "folds": 5,
+  "history": 10080,
+  "targets": 10080,
+  "primary_seed": 261026,
+  "fold_seed": 261025,
+  "legacy_reproduction_max_error": 0,
+  "primary_rank_drops": 0,
+  "primary_other_warnings": 0,
+  "ordered_rank_drops": 0,
+  "ordered_other_warnings": 0,
+  "models": {
+    "M0": "original profile-offset + assignment/set/stage",
+    "M1": "M0 + general history H",
+    "M2": "M0 + flexible spline(H) x academic category + history composition/risk",
+    "M3": "M2 + academic history covariances and own-attribute interactions",
+    "M4": "M0 + factor(history retention count) x academic category + history composition/risk",
+    "M5": "M4 + academic history covariances and own-attribute interactions"
+  },
+  "input_md5": "c6a7820e958d904b5b7d6d4a41733e15"
+}

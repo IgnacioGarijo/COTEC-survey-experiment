@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "reserved_outcome_flip_prediction_max_error": 0,
+  "flipped_targets": 2016,
+  "primary_legacy_reproduction_error": 0,
+  "profile_stage_cells": 112,
+  "profile_stage_min_n": 142,
+  "stage_sensitivity_rank_drops": 0,
+  "stage_sensitivity_other_warnings": 0,
+  "ordered_sensitivity_rank_drops": 0,
+  "ordered_sensitivity_other_warnings": 0,
+  "partitions_positive": {
+    "M2__M3__brier": 20,
+    "M2__M3__logloss": 20,
+    "M2__M3__brier_conflict": 20,
+    "M2__M3__logloss_conflict": 20,
+    "M4__M5__brier": 20,
+    "M4__M5__logloss": 20,
+    "M4__M5__brier_conflict": 20,
+    "M4__M5__logloss_conflict": 20
+  },
+  "sample_assertions": {
+    "main_teachers": 2520,
+    "main_decisions": 20160,
+    "common_teachers": 2164,
+    "common_decisions": 17312
+  }
+}
